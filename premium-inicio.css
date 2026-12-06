@@ -1,0 +1,295 @@
+/* =====================================================================
+   MJ Racing · acabamento premium das seções da página inicial
+   (abaixo do hero). Carregar DEPOIS de premium.css (usa seus tokens)
+   e depois de vitrine.css / caderno.css / movimento.css / ensaio.css.
+   Só estados, profundidade e micro-transições: não muda estrutura,
+   posições dos pontos da moto nem animações de movimento.css.
+   Sem !important.
+   ===================================================================== */
+
+/* ---------- 1. Fotos ampliáveis: elevação, zoom e foco ---------- */
+/* "Da bancada ao guidão" (.factory-strip) – botões .story-frame criados
+   por movimento.js. O zoom da imagem já vem de movimento.css; aqui só
+   entram sombra, selo ↗ e foco. */
+.factory-strip .story-frame,
+.caderno-cover,
+.duo .piece-frame {
+  transition:box-shadow var(--mj-base) var(--mj-ease),transform var(--mj-base) var(--mj-ease);
+}
+.factory-strip .story-frame::after,
+.piece-frame span {
+  transition:transform var(--mj-base) var(--mj-ease),background var(--mj-fast),color var(--mj-fast);
+}
+.caderno-cover img,
+.duo .piece-frame img {transition:transform .6s var(--mj-ease)}
+.duo .piece-frame {overflow:hidden;border-radius:10px}
+
+@media (hover:hover) {
+  .factory-strip .story-frame:hover,
+  .caderno-cover:hover,
+  .duo .piece-frame:hover {box-shadow:var(--mj-shadow-lg)}
+  .factory-strip .story-frame:hover::after,
+  .duo .piece-frame:hover span {transform:scale(1.12);background:var(--mj-red);color:#fff;border-color:var(--mj-red)}
+  .caderno-cover:hover img,
+  .duo .piece-frame:hover img {transform:scale(1.04)}
+}
+.factory-strip .story-frame:focus-visible,
+.caderno-cover:focus-visible {outline:2px solid var(--mj-red);outline-offset:3px;border-radius:12px}
+.factory-strip .story-frame:focus-visible {box-shadow:var(--mj-shadow-lg)}
+.caderno-cover:focus-visible img {transform:scale(1.03)}
+.duo .piece-frame:focus-visible span {background:var(--mj-red);color:#fff;border-color:var(--mj-red)}
+
+/* Fotos não clicáveis de "A MJ Racing em Campinas" e do vídeo: só profundidade */
+.production .workshop-photo img,
+.production-details img {box-shadow:0 18px 40px -24px rgb(0 0 0 / .7)}
+.clips-feature figure {box-shadow:var(--mj-shadow-lg)}
+.clips-feature figcaption {-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* ---------- 2. Regiões da moto (Guidão / Motor / Traseira / Roda) ---------- */
+/* Pílula desenhada em pseudo-elemento absoluto: não altera largura nem fluxo. */
+.part-regions button {
+  isolation:isolate;cursor:pointer;
+  transition:color var(--mj-fast) var(--mj-ease);
+}
+.part-regions button::before {
+  content:'';position:absolute;inset:0 -8px;z-index:-1;border-radius:999px;pointer-events:none;
+  background:rgb(255 255 255 / 0);
+  transition:background var(--mj-fast) var(--mj-ease);
+}
+/* Substitui o traço do estado ativo por uma linha que cresce */
+.part-regions button::after {
+  content:'';position:absolute;bottom:1px;left:0;width:100%;height:2px;border-radius:2px;
+  background:var(--mj-gradient);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--mj-base) var(--mj-ease);
+}
+@media (hover:hover) {
+  .part-regions button:hover {color:#fff}
+  .part-regions button:hover::before {background:rgb(255 255 255 / .06)}
+}
+.part-regions button:is([aria-pressed=true],[aria-current=true],[aria-selected=true]) {color:#fff}
+.part-regions button:is([aria-pressed=true],[aria-current=true],[aria-selected=true])::before {background:rgb(255 140 115 / .12)}
+.part-regions button:is([aria-pressed=true],[aria-current=true],[aria-selected=true])::after {transform:scaleX(1)}
+.part-regions button:focus-visible {outline-offset:4px;border-radius:999px}
+
+/* Botões auxiliares do painel */
+#zoom-part,#show-play {transition:background var(--mj-fast),color var(--mj-fast),border-color var(--mj-fast),box-shadow var(--mj-base) var(--mj-ease)}
+#zoom-part[aria-pressed=true] {box-shadow:0 0 0 3px rgb(255 140 115 / .35)}
+
+/* ---------- 3. Caderno: capítulos e pílulas ---------- */
+.chapter-list button {
+  border-radius:999px;padding-inline:12px;cursor:pointer;
+  transition:background var(--mj-fast) var(--mj-ease),color var(--mj-fast),box-shadow var(--mj-fast);
+}
+@media (hover:hover) {
+  .chapter-list button:hover {background:rgb(250 173 139 / .08);color:#ffe0cc}
+}
+.chapter-list button:is([aria-pressed=true],[aria-current=true],[aria-current=step],[aria-selected=true]) {
+  background:rgb(250 173 139 / .14);color:#ffc5a4;
+  box-shadow:inset 0 0 0 1px rgb(250 173 139 / .5);
+}
+
+/* angle-list (caderno, bancada, lanterna #lamp-modes) e duo-options */
+.angle-list button,
+.duo-options button,
+.lamp-player button {
+  cursor:pointer;
+  transition:background var(--mj-fast) var(--mj-ease),color var(--mj-fast),border-color var(--mj-fast),transform var(--mj-fast) var(--mj-ease);
+}
+@media (hover:hover) {
+  .angle-list button:not([aria-pressed=true]):hover,
+  .duo-options button:not([aria-pressed=true]):hover {border-color:#f3e7d6;background:rgb(243 231 214 / .08)}
+  .lamp-player button:hover {background:#fff6ea}
+}
+.angle-list button:is([aria-pressed=true],[aria-current=true],[aria-selected=true]),
+.duo-options button:is([aria-pressed=true],[aria-current=true],[aria-selected=true]) {
+  box-shadow:0 6px 18px -10px rgb(0 0 0 / .6);
+}
+.angle-list button:active,.duo-options button:active,.chapter-list button:active,.lamp-player button:active {transform:scale(.97)}
+
+.look-link {transition:border-color var(--mj-fast),color var(--mj-fast)}
+@media (hover:hover) {.look-link:hover {border-color:var(--mj-coral);color:#fff}}
+
+/* Pontos "+" do caderno: só feedback, sem mexer na posição */
+.inspect-dot::after {transition:transform var(--mj-fast) var(--mj-ease),background var(--mj-fast)}
+@media (hover:hover) {.inspect-dot:hover::after {transform:scale(1.12)}}
+
+/* ---------- 4. <details>: marcador animado ---------- */
+/* Escopo: Missão/Visão/Valores e bancada (#marca), avaliações e créditos. */
+:is(.company,.customer-reviews,.site-foot) details > summary {
+  list-style:none;display:flex;align-items:center;gap:.6em;
+  transition:color var(--mj-fast);
+}
+:is(.company,.customer-reviews,.site-foot) details > summary::-webkit-details-marker {display:none}
+:is(.company,.customer-reviews,.site-foot) details > summary::after {
+  content:'';flex:none;width:.5em;height:.5em;margin-top:-.25em;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);opacity:.7;
+  transition:transform var(--mj-base) var(--mj-ease),opacity var(--mj-fast),margin var(--mj-base) var(--mj-ease);
+}
+:is(.company,.customer-reviews) details > summary::after {margin-left:auto;margin-right:4px}
+:is(.company,.customer-reviews,.site-foot) details[open] > summary::after {transform:rotate(-135deg);margin-top:.25em;opacity:1}
+@media (hover:hover) {
+  .company details > summary:hover {color:#fff}
+  .customer-reviews details > summary:hover {color:#000}
+  .site-foot details > summary:hover {color:#fff}
+  :is(.company,.customer-reviews,.site-foot) details > summary:hover::after {opacity:1}
+}
+.site-foot .credits > summary {display:inline-flex}
+/* Linha de destaque ao abrir */
+.company details {transition:border-color var(--mj-base) var(--mj-ease)}
+.company details[open] {border-top-color:rgb(255 140 115 / .55)}
+
+/* Conteúdo: abre suavemente onde o navegador permite animar ::details-content */
+@supports selector(::details-content) {
+  :is(.company,.customer-reviews,.site-foot) details {interpolate-size:allow-keywords}
+  :is(.company,.customer-reviews,.site-foot) details::details-content {
+    block-size:0;overflow:clip;
+    transition:block-size var(--mj-base) var(--mj-ease),content-visibility var(--mj-base) allow-discrete;
+  }
+  :is(.company,.customer-reviews,.site-foot) details[open]::details-content {block-size:auto}
+}
+/* Em todos: o conteúdo entra com fade curto */
+:is(.company,.customer-reviews,.site-foot) details[open] > :not(summary) {animation:mj-details-in var(--mj-base) var(--mj-ease)}
+@keyframes mj-details-in {from {opacity:0;transform:translateY(-4px)}}
+
+/* ---------- 5. Avaliações ---------- */
+/* Nota em destaque: cor sólida da marca (escurecida p/ contraste no creme) */
+.customer-reviews .review-score strong {color:#c92f2c;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.customer-reviews .review-score strong small {color:#4d554f}
+.customer-reviews .review-list figure {
+  position:relative;
+  background:rgb(255 255 255 / .62);
+  border:1px solid rgb(35 39 35 / .09);
+  border-radius:14px;
+  padding:22px 22px 18px;
+  box-shadow:var(--mj-shadow-sm);
+  transition:transform var(--mj-base) var(--mj-ease),box-shadow var(--mj-base) var(--mj-ease),border-color var(--mj-base);
+}
+.customer-reviews .review-list figure::before {
+  content:'\201C';content:'\201C' / '';
+  position:absolute;top:10px;right:16px;pointer-events:none;
+  font:600 3.4rem/1 Georgia,'Times New Roman',serif;color:var(--mj-red);opacity:.16;
+}
+.customer-reviews .review-list blockquote {padding-right:1.8rem}
+.customer-reviews .review-list figcaption {display:flex;align-items:center;gap:8px;font-weight:500}
+.customer-reviews .review-list figcaption::before {
+  content:'';width:14px;height:2px;border-radius:2px;background:var(--mj-gradient);flex:none;
+}
+@media (hover:hover) {
+  .customer-reviews .review-list figure:hover {
+    transform:translateY(-3px);box-shadow:var(--mj-shadow-lg);border-color:rgb(241 59 57 / .22);
+  }
+}
+
+/* ---------- 6. Links com sublinhado animado ---------- */
+/* Linha base discreta + linha de marca que cresce no hover/foco. */
+:is(
+  .company-media .inline-link,
+  .contact-details a:not(.button),
+  .site-foot .credits a,
+  .clips-links > a:not(.clips-action),
+  .shoot-links a,
+  .review-source a,
+  .factory-strip > div > a,
+  .lamp-feature > div > a,
+  .lamp-player > a,
+  .media-credit
+) {
+  text-decoration:none;
+  background-image:linear-gradient(var(--mj-link-accent,var(--mj-coral)),var(--mj-link-accent,var(--mj-coral))),linear-gradient(currentColor,currentColor);
+  background-image:linear-gradient(var(--mj-link-accent,var(--mj-coral)),var(--mj-link-accent,var(--mj-coral))),linear-gradient(color-mix(in srgb,currentColor 40%,transparent),color-mix(in srgb,currentColor 40%,transparent));
+  background-size:0% 2px,100% 1px;
+  background-position:0 100%,0 100%;
+  background-repeat:no-repeat;
+  background-origin:content-box;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-size var(--mj-base) var(--mj-ease),color var(--mj-fast);
+}
+:is(
+  .company-media .inline-link,
+  .contact-details a:not(.button),
+  .site-foot .credits a,
+  .clips-links > a:not(.clips-action),
+  .shoot-links a,
+  .review-source a,
+  .factory-strip > div > a,
+  .lamp-feature > div > a,
+  .lamp-player > a,
+  .media-credit
+):is(:hover,:focus-visible) {background-size:100% 2px,100% 1px}
+.media-credit {width:fit-content} /* é display:block: limita o traço ao texto */
+/* Seções claras: acento vermelho para contraste */
+.clips-feature,.customer-reviews,.factory-strip {--mj-link-accent:var(--mj-red)}
+
+/* ---------- 7. Contato ---------- */
+.store-sign img {box-shadow:0 14px 30px -18px rgb(0 0 0 / .8)}
+.contact-details p strong {
+  display:inline-block;margin-bottom:3px;
+  font-size:.78em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mj-coral);
+}
+.contact-details a[href^="tel:"] {font-variant-numeric:tabular-nums}
+
+/* Botões de rota (Maps / Waze): mesma altura, seta e hover consistentes */
+.route-links {gap:10px}
+.route-links .button {
+  gap:.55em;min-height:48px;
+  transition:border-color var(--mj-fast),background var(--mj-fast),color var(--mj-fast),transform var(--mj-base) var(--mj-ease),box-shadow var(--mj-base) var(--mj-ease);
+}
+.route-links .button::after {
+  content:'↗';content:'↗' / '';
+  font-size:1em;line-height:1;opacity:.7;
+  transition:transform var(--mj-base) var(--mj-ease),opacity var(--mj-fast);
+}
+@media (hover:hover) {
+  .route-links .button:hover {
+    border-color:rgb(255 140 115 / .7);background:rgb(255 140 115 / .08);
+    transform:translateY(-2px);box-shadow:0 12px 26px -16px rgb(241 59 57 / .6);
+  }
+  .route-links .button:hover::after {transform:translate(2px,-2px);opacity:1}
+}
+.route-links .button:active {transform:translateY(0) scale(.98)}
+
+/* ---------- 8. Rodapé ---------- */
+.site-foot::before {
+  content:'';position:absolute;top:0;left:5%;right:5%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgb(255 140 115 / .45) 30%,rgb(241 59 57 / .6) 50%,rgb(255 140 115 / .45) 70%,transparent);
+}
+.site-foot > a img {transition:opacity var(--mj-fast),transform var(--mj-base) var(--mj-ease)}
+@media (hover:hover) {.site-foot > a:hover img {opacity:.85;transform:translateY(-1px)}}
+
+/* ---------- 9. Responsivo ---------- */
+@media (max-width:720px) {
+  .part-regions button::before {inset:0 -6px}
+  .customer-reviews .review-list figure {padding:18px 16px 14px}
+  .customer-reviews .review-list figure::before {font-size:2.8rem;right:12px}
+  .route-links .button {flex:1 1 auto}
+}
+
+/* ---------- 10. Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce) {
+  .factory-strip .story-frame,.caderno-cover,.duo .piece-frame,
+  .caderno-cover img,.duo .piece-frame img,
+  .factory-strip .story-frame::after,.piece-frame span,
+  .part-regions button::after,.part-regions button::before,
+  .chapter-list button,.angle-list button,.duo-options button,.lamp-player button,
+  .inspect-dot::after,
+  :is(.company,.customer-reviews,.site-foot) details > summary::after,
+  .customer-reviews .review-list figure,
+  .route-links .button,.route-links .button::after,
+  .site-foot > a img {transition:none}
+  .caderno-cover:hover img,.caderno-cover:focus-visible img,.duo .piece-frame:hover img,
+  .factory-strip .story-frame:hover::after,.duo .piece-frame:hover span,
+  .inspect-dot:hover::after,
+  .customer-reviews .review-list figure:hover,
+  .route-links .button:hover,.route-links .button:hover::after,
+  .site-foot > a:hover img,
+  .angle-list button:active,.duo-options button:active,.chapter-list button:active,.lamp-player button:active {transform:none}
+  :is(.company,.customer-reviews,.site-foot) details[open] > :not(summary) {animation:none}
+  :is(.company,.customer-reviews,.site-foot) details::details-content {transition:none}
+  :is(
+    .company-media .inline-link,.contact-details a:not(.button),.site-foot .credits a,
+    .clips-links > a:not(.clips-action),.shoot-links a,.review-source a,
+    .factory-strip > div > a,.lamp-feature > div > a,.lamp-player > a,.media-credit
+  ) {transition:none}
+}

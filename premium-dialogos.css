@@ -1,0 +1,385 @@
+/* =====================================================================
+   MJ Racing · camada premium dos DIÁLOGOS
+   Escopo: #product-dialog, #cart-dialog, #compare-dialog, #model-dialog,
+   #piece-photo. NÃO toca em #brand-intro.
+   Carregar depois de todos os outros CSS (inclusive premium.css).
+   Só cor, profundidade, tipografia fina e movimento; não muda grid/display
+   das áreas internas nem esconde conteúdo. Sem !important.
+   ===================================================================== */
+
+/* ---------- Tokens locais (com fallback caso premium.css não carregue) ---------- */
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo) {
+  --dlg-red:var(--mj-red,#f13b39);
+  --dlg-coral:var(--mj-coral,#ff8c73);
+  --dlg-ease:var(--mj-ease,cubic-bezier(.22,1,.36,1));
+  --dlg-in:var(--mj-base,.32s);
+  --dlg-hair:rgb(255 255 255 / .09);
+  --dlg-hair-strong:rgb(255 255 255 / .18);
+  --dlg-muted:#a9b0b4;
+  --dlg-focus:var(--dlg-coral);
+}
+/* diálogos creme: foco e hairline mais escuros para manter contraste */
+:is(#compare-dialog,#piece-photo) {
+  --dlg-hair:rgb(32 39 32 / .12);
+  --dlg-hair-strong:rgb(32 39 32 / .24);
+  --dlg-muted:#5a6559;
+  --dlg-focus:#c22e2c;
+}
+
+/* ---------- Caixa: profundidade, raio, hairline, rolagem ---------- */
+:is(#product-dialog,#cart-dialog,#model-dialog) {
+  border:1px solid var(--dlg-hair);
+  border-radius:22px;
+  background:
+    radial-gradient(120% 60% at 0% 0%,rgb(241 59 57 / .06),transparent 55%),
+    linear-gradient(180deg,#1b2025 0%,#171b1f 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .06),
+    0 1px 2px rgb(0 0 0 / .3),
+    0 40px 90px -30px rgb(0 0 0 / .8),
+    0 0 0 1px rgb(0 0 0 / .35);
+  scrollbar-width:thin;
+  scrollbar-color:rgb(255 255 255 / .18) transparent;
+  overscroll-behavior:contain;
+}
+:is(#compare-dialog,#piece-photo) {
+  border:1px solid var(--dlg-hair);
+  border-radius:22px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .7),
+    0 1px 2px rgb(0 0 0 / .12),
+    0 40px 90px -30px rgb(0 0 0 / .6);
+  scrollbar-width:thin;
+  scrollbar-color:rgb(32 39 32 / .25) transparent;
+  overscroll-behavior:contain;
+}
+
+/* ---------- Backdrop: escurece + desfoca com leve tom da marca ---------- */
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo)::backdrop {
+  background:
+    radial-gradient(80% 60% at 50% 40%,rgb(241 59 57 / .07),transparent 70%),
+    rgb(8 10 11 / .62);
+  -webkit-backdrop-filter:blur(10px) saturate(115%);
+  backdrop-filter:blur(10px) saturate(115%);
+}
+
+/* ---------- Entrada (e saída onde houver suporte) ---------- */
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo) {
+  opacity:0;
+  transform:translateY(10px) scale(.985);
+  transition:
+    opacity var(--dlg-in) var(--dlg-ease),
+    transform var(--dlg-in) var(--dlg-ease),
+    overlay var(--dlg-in) allow-discrete,
+    display var(--dlg-in) allow-discrete;
+}
+/* a peça 3D mede o canvas ao abrir: só translada, sem escala */
+#model-dialog {transform:translateY(10px)}
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo)[open] {
+  opacity:1;
+  transform:none;
+}
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo)::backdrop {
+  opacity:0;
+  transition:
+    opacity var(--dlg-in) var(--dlg-ease),
+    overlay var(--dlg-in) allow-discrete,
+    display var(--dlg-in) allow-discrete;
+}
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo)[open]::backdrop {opacity:1}
+@starting-style {
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#piece-photo)[open] {
+    opacity:0;transform:translateY(14px) scale(.975);
+  }
+  #model-dialog[open] {opacity:0;transform:translateY(14px)}
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo)[open]::backdrop {opacity:0}
+}
+
+/* ---------- Botão de fechar ---------- */
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog) .close-dialog {
+  top:14px;right:14px;
+  display:grid;place-items:center;
+  width:40px;height:40px;padding:0;
+  border:1px solid var(--dlg-hair);
+  border-radius:50%;
+  background:rgb(255 255 255 / .04);
+  color:#d4d8db;
+  font-size:24px;line-height:1;
+  cursor:pointer;
+  z-index:3;
+  transition:
+    background var(--mj-fast,.18s) var(--dlg-ease),
+    border-color var(--mj-fast,.18s) var(--dlg-ease),
+    color var(--mj-fast,.18s) var(--dlg-ease),
+    transform var(--mj-fast,.18s) var(--dlg-ease);
+}
+:is(#product-dialog,#cart-dialog,#model-dialog) .close-dialog:hover {
+  background:rgb(255 255 255 / .1);
+  border-color:var(--dlg-hair-strong);
+  color:#fff;
+  transform:rotate(90deg);
+}
+#compare-dialog .close-dialog {background:#e7eae2;color:#283329;border-color:var(--dlg-hair)}
+#compare-dialog .close-dialog:hover {background:#d7dcd0;border-color:var(--dlg-hair-strong);transform:rotate(90deg)}
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog) .close-dialog:active {transform:scale(.94)}
+
+#piece-photo header form button {
+  border:1px solid var(--dlg-hair);
+  background:#efece3;
+  color:#283329;
+  transition:background var(--mj-fast,.18s) var(--dlg-ease),transform var(--mj-fast,.18s) var(--dlg-ease);
+}
+#piece-photo header form button:hover {background:#e2e1d6;transform:rotate(90deg)}
+#piece-photo header form button:active {transform:scale(.94)}
+
+/* ---------- Foco visível dentro dos diálogos ---------- */
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo) :is(a,button,select,input,summary,canvas,[tabindex]):focus-visible {
+  outline:2px solid var(--dlg-focus);
+  outline-offset:3px;
+}
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog) .close-dialog:focus-visible,
+#piece-photo header form button:focus-visible {border-radius:50%}
+/* o próprio contêiner recebe foco ao abrir em alguns navegadores: sem anel */
+:is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo):focus-visible {outline:none}
+
+/* ---------- Títulos ---------- */
+:is(#cart-title,#model-dialog h2) {letter-spacing:-.02em;padding-right:44px}
+#product-detail #detail-name {letter-spacing:-.025em;line-height:1.12;margin:6px 0 10px;text-wrap:balance}
+
+/* =====================================================================
+   FICHA DA PEÇA
+   ===================================================================== */
+#product-detail .detail-media > img {
+  border-radius:16px;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .06),0 18px 40px -22px rgb(0 0 0 / .7);
+}
+#product-detail .eyebrow {margin-bottom:6px;letter-spacing:.16em;text-transform:uppercase}
+
+/* preço: hierarquia clara e números tabulares */
+#product-detail .price {
+  display:block;
+  margin:2px 0 14px;
+  font-size:clamp(26px,3vw,32px);
+  font-weight:600;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  color:#fff;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+#product-detail .technical-ref {
+  color:var(--dlg-muted);
+  font-size:.82rem;
+  letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+}
+
+/* miniaturas / ângulos da foto: chips escuros com selecionado evidente */
+#product-detail .detail-angles button {
+  background:rgb(255 255 255 / .03);
+  border:1px solid var(--dlg-hair-strong);
+  color:#d6dadc;
+  cursor:pointer;
+  transition:background var(--mj-fast,.18s) var(--dlg-ease),border-color var(--mj-fast,.18s) var(--dlg-ease),color var(--mj-fast,.18s);
+}
+#product-detail .detail-angles button:hover {background:rgb(255 255 255 / .08);border-color:rgb(255 255 255 / .38);color:#fff}
+#product-detail .detail-angles button[aria-pressed=true] {
+  background:#f6f3ed;
+  border-color:#f6f3ed;
+  color:#191c1e;
+  box-shadow:inset 0 -2px 0 var(--dlg-red);
+}
+
+/* seletores de variação (moto / ano / acabamento) */
+#product-detail :is(.variant-list label,.detail-bike-picker) {color:#c4cbcd;font-size:12px;letter-spacing:.02em}
+#product-detail :is(.variant-list,.detail-bike-picker) select {
+  border:1px solid rgb(255 255 255 / .16);
+  background-color:#14181b;
+  border-radius:10px;
+  min-height:44px;
+  cursor:pointer;
+  transition:border-color var(--mj-fast,.18s) var(--dlg-ease),box-shadow var(--mj-fast,.18s) var(--dlg-ease),background-color var(--mj-fast,.18s);
+}
+#product-detail :is(.variant-list,.detail-bike-picker) select:hover {border-color:rgb(255 255 255 / .32)}
+#product-detail :is(.variant-list,.detail-bike-picker) select:focus-visible {
+  outline:none;
+  border-color:var(--dlg-coral);
+  box-shadow:0 0 0 3px rgb(255 140 115 / .25);
+}
+/* opção já escolhida (valor preenchido) fica marcada com filete da marca */
+#product-detail :is(.variant-list,.detail-bike-picker) select:has(option:checked:not([value=""])) {
+  border-color:rgb(255 140 115 / .55);
+  background-color:#1a1d20;
+}
+#product-detail .fit-note {color:#c9cfd1}
+
+/* ação principal e secundária */
+#product-detail #add-cart {
+  margin-top:20px;
+  background:linear-gradient(180deg,#f6594f 0%,#e9403b 100%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .22),0 10px 28px -12px rgb(241 59 57 / .7);
+  font-weight:600;
+  letter-spacing:.01em;
+}
+#product-detail #add-cart:hover {background:linear-gradient(180deg,#ff6a5f 0%,#f04a44 100%)}
+#product-detail #garage-link {
+  margin-top:10px;
+  border-color:var(--dlg-hair-strong);
+  background:rgb(255 255 255 / .03);
+}
+#product-detail #garage-link:hover {border-color:rgb(255 255 255 / .4);background:rgb(255 255 255 / .07)}
+#product-detail .inline-link {color:#e9ecee;text-decoration-color:rgb(255 140 115 / .6);text-underline-offset:4px;transition:color var(--mj-fast,.18s),text-decoration-color var(--mj-fast,.18s)}
+#product-detail .inline-link:hover {color:#fff;text-decoration-color:var(--dlg-coral)}
+
+/* =====================================================================
+   CARRINHO
+   ===================================================================== */
+#cart-dialog .demo-note {color:var(--dlg-muted);margin:8px 0 6px;line-height:1.6}
+#cart-items {border-top:1px solid var(--dlg-hair);margin-top:14px}
+#cart-items .cart-row {
+  gap:10px 16px;
+  padding:18px 2px;
+  border-bottom:1px solid var(--dlg-hair);
+}
+#cart-items .cart-row > div:first-child {flex:1 1 220px;min-width:0}
+#cart-items .cart-row > div:first-child strong {font-weight:600;line-height:1.35;letter-spacing:-.005em}
+#cart-items .cart-row small {margin-top:4px;color:var(--dlg-muted);line-height:1.5;font-variant-numeric:tabular-nums}
+#cart-items .cart-row > strong {font-variant-numeric:tabular-nums;font-weight:600;color:#fff;margin-left:auto}
+
+#cart-items .qty-controls {gap:6px}
+#cart-items .qty-controls > span {min-width:2ch;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+#cart-items .qty-controls button {
+  border:1px solid var(--dlg-hair-strong);
+  background:rgb(255 255 255 / .03);
+  color:#e6e9eb;
+  cursor:pointer;
+  transition:background var(--mj-fast,.18s) var(--dlg-ease),border-color var(--mj-fast,.18s) var(--dlg-ease),color var(--mj-fast,.18s);
+}
+#cart-items .qty-controls button:hover:not(:disabled) {background:rgb(255 255 255 / .1);border-color:rgb(255 255 255 / .38);color:#fff}
+#cart-items .qty-controls button:disabled {opacity:.38;cursor:not-allowed}
+/* "Remover": ação destrutiva discreta */
+#cart-items .qty-controls button[data-delta="0"] {border-color:transparent;background:transparent;color:#c9b4b0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgb(255 140 115 / .4)}
+#cart-items .qty-controls button[data-delta="0"]:hover {color:#ffb3a4;background:rgb(241 59 57 / .1)}
+
+/* carrinho vazio */
+#cart-items > p:only-child {
+  margin:16px 0 0;
+  padding:22px 16px;
+  text-align:center;
+  color:var(--dlg-muted);
+  border:1px dashed var(--dlg-hair-strong);
+  border-radius:14px;
+}
+
+/* subtotal em destaque */
+#cart-dialog .cart-total {
+  align-items:baseline;
+  margin:20px 0 18px;
+  padding:16px 18px;
+  border:1px solid var(--dlg-hair);
+  border-radius:14px;
+  background:rgb(255 255 255 / .035);
+  color:#c4cbcd;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  font-size:12px;
+}
+#cart-dialog #cart-total {
+  color:#fff;
+  font-size:clamp(22px,3vw,26px);
+  font-weight:600;
+  letter-spacing:-.02em;
+  text-transform:none;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+
+/* CTA do WhatsApp (o [hidden] do garage.css continua valendo, ele tem !important) */
+#cart-dialog #quote {
+  display:flex;
+  width:100%;
+  font-weight:600;
+  letter-spacing:.01em;
+  background:linear-gradient(180deg,#f6594f 0%,#e9403b 100%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .22),0 12px 30px -12px rgb(241 59 57 / .75);
+}
+#cart-dialog #quote:hover {background:linear-gradient(180deg,#ff6a5f 0%,#f04a44 100%)}
+#cart-dialog #empty-cart {
+  width:100%;
+  margin-top:10px;
+  min-height:44px;
+  border-color:transparent;
+  background:transparent;
+  color:#b9c0c3;
+  font-weight:500;
+}
+#cart-dialog #empty-cart:hover {color:#fff;background:rgb(255 255 255 / .05);border-color:var(--dlg-hair);transform:none}
+
+/* =====================================================================
+   COMPARAR PEÇAS (creme)
+   ===================================================================== */
+#compare-body table {font-variant-numeric:tabular-nums}
+#compare-body thead th {font-weight:600;letter-spacing:-.01em;line-height:1.3}
+#compare-body th,#compare-body td {border-top-color:var(--dlg-hair)}
+#compare-body tbody tr {transition:background var(--mj-fast,.18s)}
+@media (hover:hover) {#compare-body tbody tr:hover {background:rgb(32 39 32 / .03)}}
+#compare-body img {box-shadow:0 0 0 1px var(--dlg-hair),0 10px 24px -18px rgb(0 0 0 / .45)}
+#compare-body button {cursor:pointer;transition:background var(--mj-fast,.18s) var(--dlg-ease)}
+#compare-body button:hover {background:#d4dbcd}
+
+/* =====================================================================
+   PEÇA 3D
+   ===================================================================== */
+#model-dialog #part-view {border-radius:14px}
+#model-dialog .model-controls button {
+  min-height:44px;
+  border-color:var(--dlg-hair-strong);
+  background:rgb(255 255 255 / .04);
+  cursor:pointer;
+  transition:background var(--mj-fast,.18s) var(--dlg-ease),border-color var(--mj-fast,.18s) var(--dlg-ease);
+}
+#model-dialog .model-controls button:hover {background:rgb(255 255 255 / .1);border-color:rgb(255 255 255 / .38)}
+#model-dialog #model-hint {color:var(--dlg-muted)}
+
+/* =====================================================================
+   FOTO DA PEÇA (creme)
+   ===================================================================== */
+#piece-photo img {border-radius:12px}
+#piece-photo .story-controls button {cursor:pointer;transition:background var(--mj-fast,.18s) var(--dlg-ease)}
+#piece-photo .story-controls button:hover {background:#d6ddd0}
+#piece-photo #story-position {font-variant-numeric:tabular-nums}
+
+/* =====================================================================
+   CELULAR: nada estoura a tela
+   ===================================================================== */
+@media (max-width:699px) {
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo) {
+    width:calc(100vw - 16px);
+    max-width:calc(100vw - 16px);
+    max-height:calc(100dvh - 16px);
+    border-radius:18px;
+    overflow-x:hidden;
+    overflow-y:auto;
+  }
+  :is(#product-dialog,#cart-dialog,#model-dialog) {padding:52px 16px 20px}
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog) .close-dialog {top:8px;right:8px;width:44px;height:44px}
+  #compare-dialog {padding:52px 10px 16px}
+  #compare-title {margin-right:0}
+  #piece-photo {padding:14px}
+  #product-detail .detail-media > img {border-radius:12px}
+  #cart-items .cart-row > strong {margin-left:0}
+  #cart-dialog .cart-total {padding:14px}
+  /* tabela comparativa pode ser mais larga que a tela: rola só ela */
+  #compare-body {overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* ---------- Movimento reduzido: sem animação nem giro ---------- */
+@media (prefers-reduced-motion:reduce) {
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo),
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo)::backdrop {
+    transition:none;
+    transform:none;
+  }
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo)[open],
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog,#piece-photo)[open]::backdrop {opacity:1}
+  :is(#product-dialog,#cart-dialog,#compare-dialog,#model-dialog) .close-dialog:is(:hover,:active),
+  #piece-photo header form button:is(:hover,:active) {transform:none}
+}

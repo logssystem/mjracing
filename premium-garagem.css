@@ -1,0 +1,263 @@
+/* =====================================================================
+   MJ Racing · Garagem (bancada) — camada premium
+   Carregar DEPOIS de garage.css, caderno.css, movimento.css e premium.css.
+   Só acabamento visual: profundidade, estados, foco e micro-movimento.
+   Não altera layout da bancada, posição de canvas/plano da foto,
+   dimensões calculadas pelo JS nem visibilidade ([hidden]).
+   .garage-selector e #garage-examples ficam a cargo de premium.css.
+   ===================================================================== */
+
+.garage {
+  --gg-radius:10px;
+  --gg-pill:999px;
+  --gg-hair-dark:rgb(255 255 255 / .08);
+  --gg-hair-light:rgb(24 32 36 / .12);
+  --gg-ring:0 0 0 3px rgb(255 140 115 / .32);
+  --gg-coral:var(--mj-coral,#ff8c73);
+  --gg-red:var(--mj-red,#f13b39);
+  --gg-ease:var(--mj-ease,cubic-bezier(.22,1,.36,1));
+  --gg-fast:var(--mj-fast,.18s);
+  --gg-base:var(--mj-base,.32s);
+}
+
+/* ---------- Cabeçalho ---------- */
+.garage-heading {padding-bottom:18px;border-bottom:1px solid var(--gg-hair-dark)}
+.garage-heading p {color:#aeb4b6;max-width:46ch;letter-spacing:.005em}
+
+/* ---------- Bancada: profundidade sutil ---------- */
+.workbench {
+  border-color:rgb(255 255 255 / .1);
+  box-shadow:var(--mj-shadow-dark,0 24px 60px -20px rgb(0 0 0 / .65)),0 0 0 1px rgb(0 0 0 / .35);
+}
+
+/* Estúdio (lado claro) */
+.workbench .studio-head {border-bottom:1px solid var(--gg-hair-light)}
+.workbench .studio-head strong {letter-spacing:-.03em}
+.workbench .studio-head span:not(:empty) {
+  border:1px solid rgb(219 107 67 / .45);
+  border-radius:var(--gg-pill);
+  padding:3px 10px;
+  background:rgb(255 140 115 / .12);
+  color:#8a3a1f;
+  font-weight:500;
+  letter-spacing:.02em;
+}
+/* hairline interno no palco, sem mexer em tamanho/overflow */
+.workbench .bike-stage {box-shadow:inset 0 1px 0 var(--gg-hair-light),inset 0 -1px 0 var(--gg-hair-light)}
+
+/* ---------- Controles de câmera ---------- */
+.workbench .camera-tools button {
+  min-height:38px;
+  border-radius:var(--gg-pill);
+  border-color:#b9c0c2;
+  background:rgb(255 255 255 / .55);
+  font-weight:500;
+  cursor:pointer;
+  transition:background var(--gg-fast) var(--gg-ease),border-color var(--gg-fast) var(--gg-ease),
+             color var(--gg-fast) var(--gg-ease),box-shadow var(--gg-base) var(--gg-ease),
+             transform var(--gg-fast) var(--gg-ease);
+}
+@media (hover:hover) {
+  .workbench .camera-tools button:hover {
+    background:#fff;border-color:#8f989b;
+    box-shadow:0 1px 2px rgb(16 18 17 / .08),0 6px 14px -8px rgb(16 18 17 / .35);
+  }
+}
+.workbench .camera-tools button:active {transform:scale(.97)}
+.workbench .camera-tools button[aria-pressed=true] {
+  background:#1e2325;color:#fff;border-color:#1e2325;
+  box-shadow:inset 0 0 0 1px rgb(255 140 115 / .55),0 6px 16px -10px rgb(241 59 57 / .7);
+}
+.workbench .camera-tools button:focus-visible {outline:2px solid var(--gg-red);outline-offset:2px;border-radius:var(--gg-pill)}
+#orbit-tools:not([hidden]) {display:inline-flex;gap:6px}
+#orbit-tools button {min-width:42px;padding-inline:12px;font-variant-numeric:tabular-nums}
+
+/* Indicador de interatividade no botão de ampliar: ponto com pulso discreto */
+#magnify[aria-pressed=false] {position:relative}
+#magnify[aria-pressed=false]::before {
+  content:'';display:inline-block;width:7px;height:7px;margin-right:8px;vertical-align:1px;
+  border-radius:50%;background:var(--gg-red);
+  box-shadow:0 0 0 0 rgb(241 59 57 / .55);
+  animation:gg-pulse 2.4s var(--gg-ease) infinite;
+}
+
+/* Pontos de zoom (.pin) caso apareçam dentro da garagem */
+.garage .pin {
+  transition:transform var(--gg-fast) var(--gg-ease),box-shadow var(--gg-base) var(--gg-ease);
+  animation:gg-pulse 2.4s var(--gg-ease) infinite;
+}
+.garage .pin:hover,.garage .pin[aria-pressed=true] {animation:none;box-shadow:0 0 0 3px rgb(255 140 115 / .55)}
+
+@keyframes gg-pulse {
+  0%   {box-shadow:0 0 0 0 rgb(241 59 57 / .5)}
+  70%  {box-shadow:0 0 0 7px rgb(241 59 57 / 0)}
+  100% {box-shadow:0 0 0 0 rgb(241 59 57 / 0)}
+}
+
+/* Comparação por divisor */
+#finish-divider {accent-color:var(--gg-red);cursor:ew-resize}
+#finish-compare:not([hidden]) {font-variant-numeric:tabular-nums}
+
+.workbench .viewer-note {color:#5a6366}
+#garage-shoots a {transition:color var(--gg-fast)}
+#garage-shoots a:hover {color:#a63a1d}
+
+/* ---------- Miniaturas da galeria ---------- */
+.workbench .gallery {scroll-snap-type:x proximity;padding-top:6px}
+.workbench .gallery button {
+  scroll-snap-align:start;
+  cursor:pointer;
+  border-radius:var(--gg-radius);
+  border-color:rgb(24 32 36 / .08);
+  box-shadow:0 1px 2px rgb(16 18 17 / .06);
+  transition:border-color var(--gg-fast) var(--gg-ease),box-shadow var(--gg-base) var(--gg-ease),
+             transform var(--gg-fast) var(--gg-ease);
+}
+.workbench .gallery img {transition:opacity var(--gg-fast),transform var(--gg-base) var(--gg-ease)}
+.workbench .gallery button[aria-pressed=false] img {opacity:.82}
+.workbench .gallery button span {transition:color var(--gg-fast)}
+@media (hover:hover) {
+  .workbench .gallery button:hover {
+    border-color:rgb(219 107 67 / .45);
+    box-shadow:0 6px 14px -8px rgb(16 18 17 / .4);
+    transform:translateY(-1px);
+  }
+  .workbench .gallery button:hover img {opacity:1}
+}
+.workbench .gallery button[aria-pressed=true] {
+  border-color:var(--gg-coral);
+  box-shadow:0 0 0 2px rgb(255 140 115 / .35),0 6px 14px -8px rgb(241 59 57 / .45);
+}
+.workbench .gallery button[aria-pressed=true] span {color:#8a3a1f}
+.workbench .gallery button:focus-visible {outline:2px solid var(--gg-red);outline-offset:2px;border-radius:var(--gg-radius)}
+
+/* ---------- Painel escuro ---------- */
+.workbench .garage-panel {
+  background:
+    radial-gradient(600px 240px at 100% 0%,rgb(241 59 57 / .07),transparent 60%),
+    #24282a;
+  box-shadow:inset 1px 0 0 var(--gg-hair-dark);
+}
+.workbench .garage-panel legend {letter-spacing:-.01em}
+
+/* Selects de variante (aplicação, ano, acabamento/cor) */
+.workbench .variant-list label {color:#aeb6b8;letter-spacing:.01em}
+.workbench .variant-list select {
+  cursor:pointer;
+  transition:border-color var(--gg-fast) var(--gg-ease),box-shadow var(--gg-fast) var(--gg-ease),background-color var(--gg-fast);
+}
+@media (hover:hover) {.workbench .variant-list select:hover {border-color:#6b7376;background-color:#1b1f21}}
+.workbench .variant-list select:focus {border-color:var(--gg-coral);box-shadow:var(--gg-ring);outline:none}
+.workbench .variant-list select:focus-visible {outline:none}
+/* Seletor de acabamento: anel e leve elevação para destacar a escolha de cor */
+.workbench .variant-list label[data-role=finish] select {
+  border-color:rgb(255 140 115 / .4);
+  box-shadow:0 0 0 1px rgb(255 140 115 / .12),0 8px 18px -12px rgb(241 59 57 / .55);
+}
+.workbench .variant-list label[data-role=finish] select:focus {box-shadow:var(--gg-ring),0 8px 18px -12px rgb(241 59 57 / .55)}
+
+/* Amostras de acabamento (se a cartela for renderizada aqui) */
+.garage .sample-pair label {transition:transform var(--gg-base) var(--gg-ease),box-shadow var(--gg-base) var(--gg-ease),border-color var(--gg-fast)}
+.garage .sample-pair label:focus-within {
+  border-color:var(--gg-coral);
+  box-shadow:0 0 0 2px rgb(255 140 115 / .4),var(--mj-shadow-lg,0 18px 40px -12px rgb(16 18 17 / .22));
+  transform:translateY(-2px);
+}
+@media (hover:hover) {.garage .sample-pair label:hover {transform:translateY(-2px);box-shadow:var(--mj-shadow-lg,0 18px 40px -12px rgb(16 18 17 / .22))}}
+
+/* Links e textos auxiliares */
+.workbench #original-link,.workbench #confirm-fit,.workbench #garage-lamp-story,
+.workbench .text-button,.workbench .preview-return {
+  text-underline-offset:4px;
+  text-decoration-color:rgb(255 199 173 / .4);
+  transition:color var(--gg-fast),text-decoration-color var(--gg-fast);
+}
+.workbench #original-link:hover,.workbench #confirm-fit:hover,.workbench #garage-lamp-story:hover,
+.workbench .text-button:hover,.workbench .preview-return:hover {color:#fff;text-decoration-color:var(--gg-coral)}
+.workbench .text-button {cursor:pointer}
+#garage-fit {line-height:1.45}
+#garage-review:not([hidden]) {background:rgb(255 255 255 / .03);border-radius:0 8px 8px 0}
+
+/* ---------- Lista de peças e total ---------- */
+.workbench .build-summary {border-top-color:var(--gg-hair-dark)}
+#kit-list>div {
+  border-bottom:1px solid var(--gg-hair-dark);
+  padding-block:8px;
+  font-variant-numeric:tabular-nums;
+}
+#kit-list>div>span {flex:1 1 12ch;min-width:0;line-height:1.35}
+#kit-list button {
+  text-decoration:none;
+  border:1px solid rgb(255 255 255 / .14);
+  border-radius:var(--gg-pill);
+  padding:4px 11px;
+  color:#e6dcd3;
+  cursor:pointer;
+  transition:background var(--gg-fast),border-color var(--gg-fast),color var(--gg-fast);
+}
+#kit-list button:hover {background:rgb(255 255 255 / .06);border-color:rgb(255 255 255 / .28);color:#fff}
+#kit-list button:not(.inspect-kit):hover {border-color:rgb(241 59 57 / .6);color:#ffb3a3}
+#kit-list button:focus-visible {outline:2px solid var(--gg-coral);outline-offset:2px;border-radius:var(--gg-pill)}
+
+.workbench .combine {
+  display:inline-flex;align-items:center;gap:7px;
+  margin-top:8px;
+  padding:7px 14px;
+  border:1px dashed rgb(255 199 173 / .4);
+  border-radius:var(--gg-pill);
+  text-decoration:none;
+  cursor:pointer;
+  transition:background var(--gg-fast),border-color var(--gg-fast),color var(--gg-fast);
+}
+.workbench .combine::before {content:'+';font-size:14px;line-height:1;font-weight:600;color:var(--gg-coral)}
+.workbench .combine:not(:disabled):hover {border-style:solid;border-color:var(--gg-coral);background:rgb(255 140 115 / .08);color:#fff}
+.workbench .combine:focus-visible {outline:2px solid var(--gg-coral);outline-offset:2px;border-radius:var(--gg-pill)}
+
+.workbench .build-total span {color:#9fa7a9;font-size:13px;letter-spacing:.02em}
+.workbench .build-total strong,#build-price {font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em}
+
+.workbench .build-order {
+  position:relative;overflow:hidden;isolation:isolate;cursor:pointer;
+  background:var(--mj-gradient,var(--accent));
+  color:#1f120c;
+  letter-spacing:.01em;
+  box-shadow:0 1px 0 rgb(255 255 255 / .25) inset,0 10px 24px -14px rgb(241 59 57 / .8);
+  transition:transform var(--gg-fast) var(--gg-ease),box-shadow var(--gg-base) var(--gg-ease),filter var(--gg-fast);
+}
+.workbench .build-order::before {
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgb(255 255 255 / .45) 50%,transparent 70%);
+  transform:translateX(-120%);
+}
+@media (hover:hover) {
+  .workbench .build-order:not(:disabled):hover {transform:translateY(-1px);box-shadow:0 1px 0 rgb(255 255 255 / .25) inset,0 14px 28px -12px rgb(241 59 57 / .75)}
+  .workbench .build-order:not(:disabled):hover::before {transform:translateX(120%);transition:transform .75s var(--gg-ease)}
+}
+.workbench .build-order:not(:disabled):active {transform:scale(.985)}
+.workbench .build-order:disabled {filter:saturate(.3);box-shadow:none}
+.workbench .build-order:focus-visible {outline:2px solid #fff;outline-offset:3px;border-radius:30px}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:900px) {
+  .workbench .garage-panel {box-shadow:inset 0 1px 0 var(--gg-hair-dark)}
+}
+@media (max-width:580px) {
+  .garage-heading {padding-bottom:12px}
+  .workbench .camera-tools button {min-height:40px}
+  #kit-list button {padding:6px 12px}
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce) {
+  #magnify[aria-pressed=false]::before,.garage .pin {animation:none}
+  .workbench .camera-tools button,.workbench .gallery button,.workbench .gallery img,
+  .workbench .build-order,.garage .sample-pair label,.workbench .variant-list select,
+  #kit-list button,.workbench .combine {transition:none}
+  .workbench .camera-tools button:active,
+  .workbench .gallery button:hover,
+  .workbench .build-order:not(:disabled):hover,
+  .workbench .build-order:not(:disabled):active,
+  .garage .sample-pair label:hover,
+  .garage .sample-pair label:focus-within {transform:none}
+  .workbench .build-order::before {display:none}
+}

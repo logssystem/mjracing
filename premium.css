@@ -1,0 +1,302 @@
+/* =====================================================================
+   MJ Racing · camada premium do design system
+   Carregada por último. Só acrescenta tokens, foco, profundidade e
+   micro-animações; não muda layout, conteúdo nem fluxo do catálogo.
+   Tudo respeita prefers-reduced-motion.
+   ===================================================================== */
+
+@property --mj-beam {syntax:'<angle>';inherits:false;initial-value:0deg}
+
+:root {
+  /* marca */
+  --mj-red:#f13b39;
+  --mj-coral:#ff8c73;
+  --mj-amber:#ffb26b;
+  --mj-gradient:linear-gradient(100deg,var(--mj-red) 0%,var(--mj-coral) 48%,var(--mj-amber) 100%);
+  /* profundidade */
+  --mj-shadow-sm:0 1px 2px rgb(16 18 17 / .06),0 2px 8px rgb(16 18 17 / .05);
+  --mj-shadow-lg:0 2px 4px rgb(16 18 17 / .05),0 18px 40px -12px rgb(16 18 17 / .22);
+  --mj-shadow-dark:0 24px 60px -20px rgb(0 0 0 / .65);
+  /* movimento */
+  --mj-ease:cubic-bezier(.22,1,.36,1);
+  --mj-fast:.18s;
+  --mj-base:.32s;
+}
+
+/* ---------- Foco acessível e consistente ---------- */
+:where(a,button,input,select,summary,[tabindex]):focus-visible {
+  outline:2px solid var(--mj-coral);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+/* ---------- Seleção de texto com a cor da marca ---------- */
+::selection {background:rgb(241 59 57 / .85);color:#fff}
+
+/* ---------- Cabeçalho: vidro + linha luminosa ao rolar ---------- */
+.header {transition:background var(--mj-base) var(--mj-ease),box-shadow var(--mj-base) var(--mj-ease)}
+.header.is-scrolled {
+  background:rgb(19 22 22 / .82);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  backdrop-filter:saturate(160%) blur(14px);
+  box-shadow:0 10px 30px -18px rgb(0 0 0 / .8);
+}
+.header::after {
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgb(255 140 115 / .55) 30%,rgb(241 59 57 / .7) 50%,rgb(255 140 115 / .55) 70%,transparent);
+  opacity:0;transition:opacity var(--mj-base) var(--mj-ease);
+}
+.header.is-scrolled::after {opacity:1}
+.header .bag span {transition:transform var(--mj-base) var(--mj-ease),background var(--mj-base)}
+.header .bag.is-bumped span {transform:scale(1.25);background:var(--mj-red);border-color:var(--mj-red);color:#fff}
+
+/* ---------- Texto em gradiente nos títulos principais ---------- */
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  #home-title em,
+  #garage-title i {
+    background:var(--mj-gradient);
+    background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    padding-right:.08em; /* evita cortar o itálico */
+    animation:mj-gradient-pan 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes mj-gradient-pan {to {background-position:100% 0}}
+
+/* ---------- Hero: spotlight que acompanha o cursor ---------- */
+.ride {--mx:70%;--my:40%}
+.fx-spotlight {
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx) var(--my),rgb(255 178 107 / .14),rgb(241 59 57 / .06) 35%,transparent 65%);
+  mix-blend-mode:screen;opacity:0;transition:opacity .6s var(--mj-ease);
+}
+.ride:hover .fx-spotlight {opacity:1}
+
+/* ---------- Botões de chamada: brilho que atravessa ---------- */
+.ride-action,.clips-action,.button.primary {position:relative;overflow:hidden;isolation:isolate;
+  transition:transform var(--mj-fast) var(--mj-ease),box-shadow var(--mj-base) var(--mj-ease)}
+.ride-action::before,.clips-action::before,.button.primary::before {
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgb(255 255 255 / .55) 50%,transparent 70%);
+  transform:translateX(-120%);
+}
+.ride-action:hover::before,.clips-action:hover::before,.button.primary:hover::before {
+  transform:translateX(120%);transition:transform .75s var(--mj-ease);
+}
+.ride-action:hover,.clips-action:hover,.button.primary:hover {transform:translateY(-1px);box-shadow:0 10px 26px -10px rgb(241 59 57 / .55)}
+.ride-action:active,.clips-action:active,.button.primary:active {transform:translateY(0) scale(.98)}
+.ride-action:hover {gap:16px}
+
+/* ---------- Cartões do catálogo: elevação + border beam ---------- */
+.product-card {
+  position:relative;
+  border-radius:12px;
+  transition:transform var(--mj-base) var(--mj-ease),box-shadow var(--mj-base) var(--mj-ease);
+}
+.product-card .product-image {box-shadow:var(--mj-shadow-sm);transition:box-shadow var(--mj-base) var(--mj-ease)}
+.product-card .product-image img {transition:transform .6s var(--mj-ease)}
+.product-card::before {
+  content:'';position:absolute;inset:-1px;z-index:2;pointer-events:none;border-radius:13px;padding:1.5px;
+  background:conic-gradient(from var(--mj-beam),transparent 0 70%,var(--mj-coral) 82%,var(--mj-red) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity var(--mj-base) var(--mj-ease);
+}
+@media (hover:hover) {
+  .product-card:hover {transform:translateY(-4px)}
+  .product-card:hover .product-image {box-shadow:var(--mj-shadow-lg)}
+  .product-card:hover::before {opacity:1;animation:mj-beam 2.6s linear infinite}
+}
+.product-card:focus-within::before {opacity:1}
+.product-card .details-button {transition:background var(--mj-fast),color var(--mj-fast),border-color var(--mj-fast)}
+.product-card .details-button:hover {background:#1c211f;color:#fff;border-color:#1c211f}
+.product-card .price {font-variant-numeric:tabular-nums}
+@keyframes mj-beam {to {--mj-beam:360deg}}
+
+/* ---------- Garagem: painel de busca em destaque ---------- */
+.garage-selector {
+  position:relative;
+  background:
+    radial-gradient(900px 260px at 0% 0%,rgb(241 59 57 / .10),transparent 60%),
+    radial-gradient(700px 240px at 100% 100%,rgb(255 178 107 / .07),transparent 60%),
+    #24282a;
+  box-shadow:var(--mj-shadow-dark);
+}
+.garage-selector::before {
+  content:'';position:absolute;inset:-1px;border-radius:17px;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--mj-beam),transparent 0 75%,rgb(255 140 115 / .9) 88%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:mj-beam 7s linear infinite;
+}
+.garage-selector :is(input,select) {transition:border-color var(--mj-fast),box-shadow var(--mj-fast)}
+.garage-selector :is(input,select):focus {border-color:var(--mj-coral);box-shadow:0 0 0 3px rgb(255 140 115 / .28)}
+
+/* ---------- Garagem: exemplos com spotlight ---------- */
+#garage-examples button {
+  position:relative;isolation:isolate;
+  transition:transform var(--mj-base) var(--mj-ease),box-shadow var(--mj-base) var(--mj-ease);
+}
+#garage-examples button::after {
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgb(241 59 57 / .10),transparent 60%);
+  opacity:0;transition:opacity var(--mj-base);
+}
+#garage-examples img {transition:transform .6s var(--mj-ease)}
+@media (hover:hover) {
+  #garage-examples button:hover {transform:translateY(-4px);box-shadow:var(--mj-shadow-lg)}
+  #garage-examples button:hover::after {opacity:1}
+  #garage-examples button:hover img {transform:scale(1.04)}
+}
+
+/* ---------- Revelação suave ao rolar (só com JS ativo) ---------- */
+html.fx-ready .fx-reveal {opacity:0;transform:translateY(18px);
+  transition:opacity .7s var(--mj-ease),transform .7s var(--mj-ease);transition-delay:var(--fx-delay,0s)}
+html.fx-ready .fx-reveal.is-in {opacity:1;transform:none}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce) {
+  #home-title em,#garage-title i {animation:none}
+  .garage-selector::before,.product-card:hover::before {animation:none}
+  .fx-spotlight {display:none}
+  .product-card,.product-card:hover,#garage-examples button:hover {transform:none}
+  .ride-action::before,.clips-action::before,.button.primary::before {display:none}
+  html.fx-ready .fx-reveal {opacity:1;transform:none;transition:none}
+}
+
+/* ---------- Silhueta enquanto a foto do cartão carrega ---------- */
+html.fx-ready .product-card .product-image {
+  background:linear-gradient(100deg,#eceeec 30%,#f7f8f7 50%,#eceeec 70%) 0 0/250% 100%;
+  animation:mj-shimmer 1.3s linear infinite;
+}
+html.fx-ready .product-card .product-image.is-loaded {background:#fff;animation:none}
+html.fx-ready .product-card .product-image img {opacity:0;transition:opacity .35s var(--mj-ease),transform .6s var(--mj-ease)}
+html.fx-ready .product-card .product-image.is-loaded img {opacity:1}
+@keyframes mj-shimmer {to {background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce) {
+  html.fx-ready .product-card .product-image {animation:none}
+  html.fx-ready .product-card .product-image img {transition:none}
+}
+
+/* ---------- Barra flutuante do carrinho (celular) ---------- */
+.cart-bar {display:none}
+@media (max-width:720px) {
+  .cart-bar:not([hidden]) {
+    position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 8px 8px 12px;
+    border:1px solid rgb(255 255 255 / .12);border-radius:18px;
+    background:rgb(24 28 27 / .9);color:#f6f3ec;text-align:left;
+    -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+    box-shadow:0 18px 40px -12px rgb(0 0 0 / .6);
+    animation:mj-bar-in .45s var(--mj-ease) both;
+  }
+  .cart-bar-icon {position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:rgb(255 255 255 / .08)}
+  .cart-bar-icon svg {width:21px;height:21px}
+  .cart-bar-icon b {position:absolute;top:-5px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;
+    background:var(--mj-red);color:#fff;font:600 11px/19px var(--font,Barlow,sans-serif);text-align:center}
+  .cart-bar-text {display:grid;min-width:0;line-height:1.2}
+  .cart-bar-text strong {font-weight:600;font-size:.98rem}
+  .cart-bar-text span {color:#c9c7c0;font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cart-bar-cta {margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:13px;
+    background:#fcf5e8;color:#1c211f;font-weight:600;font-size:.95rem}
+  .cart-bar:active {transform:scale(.985)}
+  .cart-bar.is-bumped .cart-bar-icon b {animation:mj-badge .4s var(--mj-ease)}
+  /* abre espaço para a barra e afasta o que também fica embaixo */
+  html.has-cart-bar body {padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  html.has-cart-bar .toast {bottom:calc(92px + env(safe-area-inset-bottom))}
+  html.has-cart-bar #compare-tray:not([hidden]) {bottom:calc(84px + env(safe-area-inset-bottom))}
+  html.has-cart-bar #route-status {bottom:calc(88px + env(safe-area-inset-bottom))}
+  /* com a busca aberta, a barra sairia por cima das sugestões */
+  body:has(#search-form:not([hidden])) .cart-bar {display:none}
+}
+@keyframes mj-bar-in {from {opacity:0;transform:translateY(24px)}}
+@keyframes mj-badge {50% {transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce) {
+  .cart-bar:not([hidden]),.cart-bar.is-bumped .cart-bar-icon b {animation:none}
+}
+
+/* ---------- Busca com sugestões (busca.js) ---------- */
+#search-form {position:sticky}
+/* o painel aplica display:flex aos seus divs; a lista precisa ser bloco */
+#search-form > .search-suggestions {display:block}
+#search-form > .search-suggestions[hidden] {display:none}
+.search-suggestions {
+  margin-top:10px;max-height:min(62vh,520px);overflow-y:auto;overscroll-behavior:contain;
+  padding:6px;border:1px solid rgb(255 255 255 / .09);border-radius:14px;
+  background:#121414;box-shadow:0 24px 48px -20px rgb(0 0 0 / .7);
+  scrollbar-width:thin;scrollbar-color:#3a3f3d transparent;
+  animation:mj-sug-in .22s var(--mj-ease);
+}
+.search-suggestions .sug-group {margin:10px 10px 4px;font:600 .72rem/1 var(--font,Barlow,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:#8d938f}
+.search-suggestions .sug-group:first-child {margin-top:6px}
+.search-suggestions .sug {
+  display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 10px;border-radius:10px;
+  color:#eceae4;cursor:pointer;transition:background var(--mj-fast);
+}
+.search-suggestions .sug[aria-selected=true] {background:rgb(255 255 255 / .07);box-shadow:inset 0 0 0 1px rgb(255 140 115 / .35)}
+.search-suggestions .sug-thumb,.search-suggestions .sug-icon {
+  flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:9px;overflow:hidden;background:#fff;
+}
+.search-suggestions .sug-icon {background:rgb(255 255 255 / .06);color:var(--mj-coral)}
+.search-suggestions .sug-icon svg {width:22px;height:22px}
+.search-suggestions .sug-thumb img {width:100%;height:100%;object-fit:contain}
+.search-suggestions .sug-main {display:grid;min-width:0;line-height:1.25}
+.search-suggestions .sug-main strong {font-weight:500;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-suggestions .sug-main span {font-size:.84rem;color:#9ea39f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-suggestions .sug-price {margin-left:auto;flex:none;font-weight:500;font-variant-numeric:tabular-nums;color:#f6f3ec}
+.search-suggestions .sug-go {margin-left:auto;color:var(--mj-coral);transition:transform var(--mj-fast) var(--mj-ease)}
+.search-suggestions .sug[aria-selected=true] .sug-go {transform:translateX(3px)}
+.search-suggestions .sug-all {border-top:1px solid rgb(255 255 255 / .07);border-radius:0 0 10px 10px;margin-top:6px}
+.search-suggestions .search-empty {margin:12px 10px;color:#b7bab6;font-size:.92rem}
+.search-hint {margin:10px 0 0;font-size:.8rem;color:#8d938f}
+.search-hint kbd {display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid rgb(255 255 255 / .16);border-bottom-width:2px;border-radius:6px;
+  font:500 .74rem/1.5 var(--font,Barlow,sans-serif);color:#d7d5cf;text-align:center}
+@media (hover:none),(max-width:720px) {.search-hint {display:none}}
+@media (max-width:720px) {
+  .search-suggestions {max-height:calc(100dvh - 230px)}
+  .search-suggestions .sug-price {font-size:.88rem}
+}
+@keyframes mj-sug-in {from {opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce) {.search-suggestions {animation:none}}
+
+/* ---------- Início: peças para a moto salva (sua-moto.js) ---------- */
+.my-bike {padding:clamp(28px,4vw,48px) 0 clamp(12px,2vw,24px);color:#1b2020}
+.my-bike[hidden] {display:none}
+.my-bike-head {display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:20px}
+.my-bike-head h2 {margin:4px 0 0;font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:500;letter-spacing:-.045em;line-height:1.05}
+.my-bike-head h2 em {font-style:italic;color:#b73526}
+.my-bike-links {display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0}
+.my-bike-links a {text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgb(27 32 32 / .35);font-weight:500}
+.my-bike-links a:hover {text-decoration-color:currentColor}
+.my-bike-links .my-bike-all {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;
+  background:#1b2020;color:#f6f3ec;text-decoration:none;transition:gap var(--mj-fast) var(--mj-ease),background var(--mj-fast)}
+.my-bike-links .my-bike-all:hover {gap:12px;background:#000}
+.my-bike-list {
+  list-style:none;margin:0;padding:4px 2px 18px;display:grid;grid-auto-flow:column;
+  grid-auto-columns:clamp(180px,calc((100% - 3 * 16px) / 4.3),260px);gap:16px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:#c4c6bf transparent;
+}
+.my-bike-list li {scroll-snap-align:start;min-width:0}
+.my-bike-card {display:grid;gap:6px;height:100%;color:inherit;text-decoration:none;border-radius:14px;outline-offset:4px}
+.my-bike-photo {display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--mj-shadow-sm);
+  transition:box-shadow var(--mj-base) var(--mj-ease),transform var(--mj-base) var(--mj-ease)}
+.my-bike-photo img {width:100%;height:100%;object-fit:contain;transition:transform .6s var(--mj-ease)}
+.my-bike-kind {margin-top:6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#6b716c}
+.my-bike-card strong {font-weight:500;font-size:1rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.my-bike-price {display:grid;font-weight:600;font-variant-numeric:tabular-nums}
+.my-bike-price small {font-weight:400;font-size:.82rem;color:#5d635e}
+@media (hover:hover) {
+  .my-bike-card:hover .my-bike-photo {transform:translateY(-3px);box-shadow:var(--mj-shadow-lg)}
+  .my-bike-card:hover .my-bike-photo img {transform:scale(1.05)}
+  .my-bike-card:hover strong {text-decoration:underline;text-underline-offset:3px}
+}
+@media (max-width:720px) {
+  .my-bike-list {grid-auto-columns:62%}
+  .my-bike-links .my-bike-all {flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce) {
+  .my-bike-photo,.my-bike-photo img {transition:none}
+  .my-bike-card:hover .my-bike-photo {transform:none}
+}

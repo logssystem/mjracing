@@ -1,0 +1,71 @@
+[data-view][hidden], #route-status[hidden], #brand-intro:not([open]) {display:none!important}
+html {scroll-padding-top:88px}
+[tabindex="-1"]:focus:not(:focus-visible) {outline:none}
+.header {background:#131616;box-shadow:none}
+.header .brand:hover img {filter:none}
+.header nav a {color:#cbc9c4}
+.header nav a[aria-current], .header nav a:hover {color:#fff}
+.header nav a:after {height:1px;background:#efa580}
+.header nav a[aria-current]:after {width:17px}
+.company-media {display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+#replay-intro {background:none;color:inherit;border:0;padding:6px 0;font:inherit;text-decoration:underline;text-underline-offset:4px}
+.company.section-wrap {
+  display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:clamp(32px,7.5vw,140px);align-items:center;
+  max-width:none;background:#1b2222;color:#f2f3ed;border:0;padding-block:clamp(48px,5.5vw,96px);
+}
+.workshop-photo {margin:0}
+.workshop-photo img {width:100%;height:auto;aspect-ratio:1.45;object-fit:cover}
+.company h2, .customer-reviews h2,.contact h2 {font-size:clamp(2rem,3.2vw,3.65rem);font-weight:450;letter-spacing:-.055em}
+.company p,.company li {color:#c7cecb}
+.company details {border-color:#626a66}
+.catalog .guide details {border-color:#454a4538}
+.company summary,.catalog .guide summary {font-weight:500}
+.catalog>h1 {font:450 clamp(2.6rem,4.6vw,5rem)/1.08 Barlow,'Segoe UI',Arial,sans-serif;letter-spacing:-.04em;margin:0 0 30px}
+.catalog .guide {border-top:1px solid #c7cac5;margin-top:46px;padding:40px 0 0;color:#242824}
+.catalog .guide p {color:#4c514d}
+.site-foot {position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:15px 28px;background:#141716;padding:22px 5%;color:#d7d6d0}
+.site-foot>a {display:block}
+.site-foot>a img {display:block;width:115px;height:auto}
+.site-foot>p {margin:0}
+.site-foot .credits {margin-left:auto;max-width:40rem}
+.credits summary,.credits p {font-size:.82rem}
+.credits a {text-decoration:underline;text-underline-offset:3px}
+#route-status {position:fixed;z-index:30;bottom:20px;left:5%;background:#252925;color:white;border-radius:12px;padding:10px 18px}
+#route-status button {background:none;border:none;text-decoration:underline;color:inherit}
+#brand-intro {
+  position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;overflow:hidden;border:0;border-radius:0;box-shadow:none;color:#f6f3ec;
+  background:#131615;opacity:1;transition:opacity .26s ease-out;
+}
+#brand-intro[open] {display:grid;place-items:center}
+#brand-intro::backdrop {background:transparent;backdrop-filter:none}
+.intro-lockup {position:relative;width:min(77vw,550px);aspect-ratio:3/1}
+.intro-lockup img,.intro-symbol {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.intro-symbol {transform-origin:13% 56%}
+.intro-name {clip-path:inset(0 0 0 25%)}
+.lion-head {clip-path:polygon(0 0,25% 0,25% 50%,20% 51%,16% 54%,14% 57%,11% 61%,0 61%)}
+.lion-jaw {transform-origin:9% 56%;clip-path:polygon(0 61%,11% 61%,14% 57%,16% 54%,20% 51%,25% 50%,25% 100%,0 100%)}
+.playing .intro-lockup {animation:mark-rise .8s cubic-bezier(.19,.72,.22,1) both}
+.playing .intro-name {animation:name-arrives .65s .24s ease-out both}
+.playing .intro-symbol {animation:lion-lift .96s .47s ease both}
+.playing .lion-jaw {animation:jaw-opens .88s .54s ease both}
+@keyframes mark-rise {from {transform:translateY(23px);opacity:0} to {transform:none;opacity:1}}
+@keyframes name-arrives {from {opacity:0;transform:translateY(6px)} to {opacity:1;transform:none}}
+@keyframes lion-lift {0%,100% {transform:none} 38% {transform:rotate(-2deg) scale(1.047)}}
+@keyframes jaw-opens {0%,100% {transform:none} 35% {transform:translateY(1.5px) rotate(4deg)} 65% {transform:translateY(.6px) rotate(2.3deg)}}
+.intro-controls {position:absolute;right:5%;bottom:max(6%,env(safe-area-inset-bottom));display:flex;gap:12px}
+.intro-controls button {background:transparent;border:1px solid #666b64;border-radius:99px;color:#eee;padding:10px 17px;min-height:44px;font-size:.85rem}
+.intro-controls button:hover {border-color:#eee}
+.intro-controls button span {margin-left:7px}
+@media(max-width:720px) {
+  html {scroll-padding-top:78px}
+  .header nav {top:78px}
+  .company.section-wrap {grid-template-columns:1fr;gap:25px}
+  .workshop-photo img {aspect-ratio:1.85}
+  .site-foot .credits {margin-left:0}
+  .intro-controls {left:0;right:0;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce) {
+  .playing .intro-lockup,.playing .intro-name,.playing .intro-symbol,.playing .lion-jaw {animation:none}
+  #brand-intro {transition:none}
+}

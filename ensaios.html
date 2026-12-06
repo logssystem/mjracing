@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensaios fotográficos | MJ Racing</title><link rel="icon" href="assets/originals/77b6a69776decc32.png"><link rel="stylesheet" href="ensaio.css"><link rel="stylesheet" href="premium-ensaios.css?v=1">
+<script src="ensaios-publicados.js" defer></script><script src="ensaios.js" defer></script><script src="visor-ensaio.js" defer></script></head>
+<body class="shoot-page"><header><a href="./#inicio"><img src="assets/mj-racing.png" alt="MJ Racing"></a><a href="./#caderno">Voltar ao caderno</a></header>
+<main><h1>Ensaios da MJ</h1><nav id="shoot-list" class="shoot-list" aria-label="Escolher ensaio"></nav>
+<section class="shoot-main" aria-labelledby="shoot-title"><figure><div class="shoot-screen" id="screen"></div><div id="shoot-controls" class="shoot-bar"></div><figcaption id="frame-note" aria-live="polite"></figcaption></figure>
+<div><h2 id="shoot-title">A traseira da S1000 RR</h2><p id="shoot-meta"></p><p id="shoot-source" class="help"></p><nav id="frame-list" class="shoot-list" aria-label="Vistas disponíveis"></nav><p><a id="shoot-home" href="./#caderno">Ver no caderno</a></p><button type="button" id="export-shoot" hidden>Exportar ensaio com os arquivos</button><p id="export-note" role="status"></p></div></section>
+<details id="shoot-editor"><summary>Adicionar fotos ou vídeo da MJ</summary><form id="shoot-form">
+<p class="help">A seleção fica neste navegador. Use um único modelo, ano e configuração por ensaio. Na volta fotográfica, inclua todas as peças que aparecem montadas.</p>
+<div class="shoot-fields"><label>Tipo de ensaio<select id="shoot-type"></select></label><label id="model-field">Moto fotografada<select id="shoot-model" required></select></label>
+<label id="year-field">Ano da moto<input id="shoot-year" type="number" min="1900" max="2099" placeholder="Ex. 2022" required></label><label id="part-field">Peça fotografada<select id="shoot-part" required></select></label></div>
+<details id="extra-field" hidden><summary>Outras peças instaladas na moto</summary><div id="extra-parts"></div></details>
+<p id="capture-hint" class="help"></p><div id="shoot-files" class="shoot-uploads"></div>
+<button type="submit" class="submit-shoot">Guardar e visualizar</button><p id="form-note" role="status"></p>
+</form></details></main></body></html>

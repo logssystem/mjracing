@@ -1,0 +1,315 @@
+/* =====================================================================
+   MJ Racing · camada premium do CATÁLOGO
+   Carregar depois de premium.css (usa os tokens --mj-*).
+   Escopo: #catalogo (filtros, ordenação, resumo, chips, Comparar,
+   Ver instalada, vazio, Carregar mais, bandeja de comparação, guia),
+   painel de busca do cabeçalho e botão "Filtrar peças" no celular.
+   Não altera display/grid principal nem esconde conteúdo.
+   Não toca em hover/elevação/beam do cartão nem em diálogos.
+   ===================================================================== */
+
+#catalogo {
+  --cat-ink:#1c2220;
+  --cat-muted:#5a625e;
+  --cat-hair:rgb(23 28 26 / .12);
+  --cat-hair-strong:rgb(23 28 26 / .22);
+  --cat-field:#fff;
+  --cat-ring:0 0 0 3px rgb(255 140 115 / .3);
+  --cat-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%234a524d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- Título: só respiro (fonte intocada) ---------- */
+.catalog>h1 {margin-bottom:clamp(20px,2.6vw,32px);text-wrap:balance}
+
+/* ---------- Barra de filtros ---------- */
+.catalog .catalog-toolbar {
+  border-block-color:var(--cat-hair);
+  row-gap:10px;
+}
+.catalog .catalog-toolbar label {
+  color:var(--cat-muted);
+  font:500 .8rem var(--font);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+/* selects de filtro e de ordenação */
+.catalog .catalog-toolbar select,
+.catalog #catalog-order {
+  appearance:none;-webkit-appearance:none;
+  min-height:44px;
+  padding:8px 36px 8px 13px;
+  color:var(--cat-ink);
+  font:500 .95rem var(--font);
+  background-color:var(--cat-field);
+  background-image:var(--cat-arrow);
+  background-repeat:no-repeat;
+  background-position:right 13px center;
+  background-size:11px 7px;
+  border:1px solid var(--cat-hair);
+  border-radius:10px;
+  box-shadow:0 1px 1px rgb(16 18 17 / .03);
+  cursor:pointer;
+  text-overflow:ellipsis;
+  transition:border-color var(--mj-fast) var(--mj-ease),box-shadow var(--mj-fast) var(--mj-ease),background-color var(--mj-fast) var(--mj-ease);
+}
+.catalog #catalog-order {margin-left:8px}
+@media (hover:hover) {
+  .catalog .catalog-toolbar select:hover:not(:disabled),
+  .catalog #catalog-order:hover {border-color:var(--cat-hair-strong);box-shadow:var(--mj-shadow-sm)}
+}
+.catalog .catalog-toolbar select:focus,
+.catalog #catalog-order:focus {outline:none;border-color:var(--mj-coral);box-shadow:var(--cat-ring)}
+.catalog .catalog-toolbar select:focus-visible,
+.catalog #catalog-order:focus-visible {outline:none;border-color:var(--mj-coral);box-shadow:var(--cat-ring)}
+.catalog .catalog-toolbar select:disabled {cursor:not-allowed;opacity:.5;background-color:#f0f1f0;box-shadow:none}
+
+/* filtro com valor escolhido (≠ "Todas/Todos"): leve acento da marca */
+.catalog .catalog-toolbar select:has(option:checked:not([value=""])),
+.catalog #catalog-order:has(option:checked:not([value=""])) {
+  border-color:rgb(241 59 57 / .45);
+  background-color:#fff8f6;
+}
+
+/* "Limpar" */
+.catalog #clear-filters {
+  min-height:36px;padding:6px 12px;border-radius:999px;
+  color:#a32327;font:500 .88rem var(--font);
+  text-decoration:none;
+  transition:background-color var(--mj-fast) var(--mj-ease),color var(--mj-fast);
+}
+.catalog #clear-filters:hover {background:rgb(241 59 57 / .08);color:#8c1c20}
+
+/* ---------- Chips de filtros aplicados ---------- */
+.catalog .filter-chips {gap:8px}
+.catalog .filter-chips:empty {margin-block:0}
+.catalog .filter-chips button {
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:36px;padding:6px 14px;
+  font:500 .88rem var(--font);
+  color:var(--cat-ink);
+  background:#fff;
+  border:1px solid rgb(241 59 57 / .35);
+  border-radius:999px;
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .6),0 1px 2px rgb(16 18 17 / .04);
+  transition:background-color var(--mj-fast) var(--mj-ease),border-color var(--mj-fast),color var(--mj-fast),transform var(--mj-fast) var(--mj-ease);
+}
+@media (hover:hover) {
+  .catalog .filter-chips button:hover {background:#fff3f0;border-color:var(--mj-red);color:#8c1c20}
+}
+.catalog .filter-chips button:active {transform:scale(.97)}
+
+/* ---------- Resumo de resultados + ordenação ---------- */
+.catalog .catalog-results {margin:14px 0 22px}
+.catalog .result-summary {
+  color:var(--cat-ink);
+  font:500 1rem/1.3 var(--font);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.005em;
+}
+.catalog .catalog-results label {color:var(--cat-muted);font:400 .9rem var(--font)}
+
+/* ---------- Botão "Comparar" do cartão ---------- */
+.catalog .product-card .compare-pick {
+  border-top-color:var(--cat-hair);
+  color:var(--cat-muted);
+  transition:color var(--mj-fast) var(--mj-ease),background-color var(--mj-fast) var(--mj-ease);
+}
+.catalog .product-card .compare-pick::before {
+  border-color:var(--cat-hair-strong);
+  background:#fff;
+  font-size:.72rem;line-height:1;
+  transition:background-color var(--mj-fast) var(--mj-ease),border-color var(--mj-fast),box-shadow var(--mj-fast);
+}
+@media (hover:hover) {
+  .catalog .product-card .compare-pick:hover {color:var(--cat-ink);background:rgb(23 28 26 / .03)}
+  .catalog .product-card .compare-pick:hover::before {border-color:var(--mj-coral)}
+}
+.catalog .product-card .compare-pick[aria-pressed=true] {
+  color:#9d1f22;
+  background:rgb(241 59 57 / .07);
+}
+.catalog .product-card .compare-pick[aria-pressed=true]::before {
+  content:'✓';
+  color:#fff;
+  background:var(--mj-red);
+  border-color:var(--mj-red);
+  box-shadow:0 0 0 3px rgb(241 59 57 / .16);
+}
+
+/* ---------- "Ver instalada": pílula de vidro ---------- */
+.catalog .product-card .product-image button.install-toggle {
+  color:var(--cat-ink);
+  background:rgb(255 255 255 / .72);
+  -webkit-backdrop-filter:saturate(160%) blur(10px);
+  backdrop-filter:saturate(160%) blur(10px);
+  border:1px solid rgb(255 255 255 / .7);
+  border-radius:999px;
+  box-shadow:0 1px 2px rgb(16 18 17 / .08),0 6px 16px -8px rgb(16 18 17 / .3),inset 0 0 0 .5px rgb(23 28 26 / .12);
+  transition:background-color var(--mj-fast) var(--mj-ease),color var(--mj-fast),box-shadow var(--mj-base) var(--mj-ease),transform var(--mj-fast) var(--mj-ease);
+  z-index:3; /* acima do border-beam do cartão (z-index 2), que é pointer-events:none */
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .catalog .product-card .product-image button.install-toggle {background:rgb(255 255 255 / .94)}
+}
+@media (hover:hover) {
+  .catalog .product-card .product-image button.install-toggle:hover {background:rgb(255 255 255 / .92);transform:translateY(-1px)}
+}
+.catalog .product-card .product-image button.install-toggle:active {transform:scale(.97)}
+.catalog .product-card .product-image button.install-toggle[aria-pressed=true] {
+  color:#fff;
+  background:rgb(28 34 32 / .82);
+  border-color:rgb(255 255 255 / .18);
+}
+
+/* ---------- Estado vazio ---------- */
+.catalog .empty-state {
+  display:grid;justify-items:center;gap:6px;
+  padding:clamp(40px,6vw,72px) 24px;
+  background:
+    radial-gradient(420px 180px at 50% 0%,rgb(255 140 115 / .10),transparent 70%),
+    #fff;
+  border:1px dashed var(--cat-hair-strong);
+  border-radius:16px;
+  color:var(--cat-muted);
+}
+.catalog .empty-state h3 {
+  margin:0;
+  color:var(--cat-ink);
+  font:500 clamp(1.3rem,2.2vw,1.7rem)/1.15 var(--font);
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.catalog .empty-state p {margin:4px 0 14px;max-width:46ch;font-size:.98rem;line-height:1.5}
+.catalog .empty-state .button {border-radius:999px;background:var(--cat-ink);color:#fff;border-color:var(--cat-ink);min-height:46px;padding:11px 22px;font:500 .95rem var(--font)}
+.catalog .empty-state .button:hover {background:#000}
+.catalog .filter-recovery {
+  margin-top:6px;border-radius:999px;border-color:rgb(241 59 57 / .4);
+  font:500 .92rem var(--font);
+  transition:background-color var(--mj-fast) var(--mj-ease),border-color var(--mj-fast);
+}
+.catalog .filter-recovery:hover {background:#fff3f0;border-color:var(--mj-red)}
+
+/* ---------- "Carregar mais produtos" ---------- */
+.catalog #more-products {
+  min-height:48px;padding:12px 26px;
+  border:1px solid var(--cat-hair-strong);
+  border-radius:999px;
+  background:#fff;color:var(--cat-ink);
+  font:500 .95rem var(--font);
+  box-shadow:var(--mj-shadow-sm);
+  transition:border-color var(--mj-fast),box-shadow var(--mj-base) var(--mj-ease),transform var(--mj-fast) var(--mj-ease);
+}
+@media (hover:hover) {
+  .catalog #more-products:hover {border-color:var(--cat-ink);box-shadow:var(--mj-shadow-lg);transform:translateY(-1px)}
+}
+.catalog #more-products:active {transform:scale(.98)}
+
+/* ---------- Bandeja de comparação: vidro escuro ---------- */
+#catalogo #compare-tray:not([hidden]) {
+  background:rgb(28 34 32 / .86);
+  -webkit-backdrop-filter:saturate(150%) blur(14px);
+  backdrop-filter:saturate(150%) blur(14px);
+  border-color:rgb(255 255 255 / .12);
+  box-shadow:var(--mj-shadow-dark),inset 0 1px 0 rgb(255 255 255 / .06);
+}
+#catalogo #compare-open:not(:disabled) {background:var(--mj-red);color:#fff}
+#catalogo #compare-open:disabled {opacity:.55;cursor:not-allowed}
+
+/* ---------- Nota de preços ---------- */
+.catalog .demo-note {color:var(--cat-muted);font-size:.88rem;line-height:1.5;max-width:70ch}
+
+/* ---------- Guia (Linha de sliders) ---------- */
+.catalog .guide {border-top-color:var(--cat-hair)}
+.catalog .guide h2 {letter-spacing:-.035em;text-wrap:balance}
+.catalog .guide details {border-top:1px solid var(--cat-hair);padding:0}
+.catalog .guide details:last-of-type {border-bottom:1px solid var(--cat-hair)}
+.catalog .guide summary {
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:52px;padding:14px 2px;
+  color:var(--cat-ink);
+  transition:color var(--mj-fast) var(--mj-ease);
+}
+.catalog .guide summary::-webkit-details-marker {display:none}
+.catalog .guide summary::after {
+  content:'';flex:none;width:22px;height:22px;border-radius:50%;
+  border:1px solid var(--cat-hair-strong);
+  background:
+    linear-gradient(currentColor,currentColor) center/9px 1.5px no-repeat,
+    linear-gradient(currentColor,currentColor) center/1.5px 9px no-repeat;
+  transition:transform var(--mj-base) var(--mj-ease),background-color var(--mj-fast),border-color var(--mj-fast);
+}
+.catalog .guide details[open] > summary::after {transform:rotate(45deg);border-color:var(--mj-coral)}
+@media (hover:hover) {
+  .catalog .guide summary:hover {color:#000}
+  .catalog .guide summary:hover::after {border-color:var(--mj-coral);background-color:rgb(255 140 115 / .1)}
+}
+.catalog .guide details p {margin:0 0 18px;padding-right:38px;line-height:1.6}
+
+/* ---------- Painel de busca do cabeçalho (fundo escuro) ---------- */
+#search-form label {color:#c7ccc9;font:500 .85rem var(--font);letter-spacing:.04em;text-transform:uppercase}
+#search-form > div {gap:10px}
+#search-form input {
+  min-height:56px;
+  padding:14px 18px;
+  font:400 1.15rem var(--font);
+  color:#fff;
+  background:rgb(255 255 255 / .05);
+  border:1px solid rgb(255 255 255 / .14);
+  border-radius:14px;
+  caret-color:var(--mj-coral);
+  transition:border-color var(--mj-fast) var(--mj-ease),box-shadow var(--mj-fast) var(--mj-ease),background-color var(--mj-fast);
+}
+#search-form input::placeholder {color:rgb(255 255 255 / .42)}
+#search-form input:hover {border-color:rgb(255 255 255 / .26)}
+#search-form input:focus,
+#search-form input:focus-visible {outline:none;border-color:var(--mj-coral);background:rgb(255 255 255 / .08);box-shadow:var(--cat-ring,0 0 0 3px rgb(255 140 115 / .3))}
+#search-form .button.primary {border-radius:14px;min-height:56px}
+
+/* ---------- Celular: "Filtrar peças" ---------- */
+.catalog #mobile-filters {
+  align-items:center;gap:8px;
+  color:var(--cat-ink);
+  background:#fff;
+  border:1px solid var(--cat-hair-strong);
+  border-radius:999px;
+  font:500 .95rem var(--font);
+  box-shadow:var(--mj-shadow-sm);
+  transition:background-color var(--mj-fast) var(--mj-ease),color var(--mj-fast),border-color var(--mj-fast);
+}
+.catalog #mobile-filters::before {
+  content:'';width:14px;height:10px;flex:none;
+  background:
+    linear-gradient(currentColor,currentColor) 0 0/100% 1.5px no-repeat,
+    linear-gradient(currentColor,currentColor) center/70% 1.5px no-repeat,
+    linear-gradient(currentColor,currentColor) center bottom/40% 1.5px no-repeat;
+}
+.catalog #mobile-filters[aria-expanded=true] {background:var(--cat-ink);color:#fff;border-color:var(--cat-ink)}
+
+@media (max-width:720px) {
+  .catalog .catalog-toolbar {row-gap:6px}
+  .catalog .catalog-toolbar label {font-size:.74rem;align-self:center}
+  .catalog .catalog-toolbar select {font-size:1rem} /* 16px evita zoom automático no iOS */
+  .catalog .catalog-results {margin:10px 0 16px}
+  .catalog #catalog-order {font-size:1rem;margin-left:4px}
+  .catalog .product-card .product-image button.install-toggle {
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .catalog .empty-state {border-radius:12px;padding:36px 18px}
+  #search-form input {min-height:52px;font-size:1.05rem}
+  #search-form .button.primary {min-height:50px}
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce) {
+  .catalog .catalog-toolbar select,.catalog #catalog-order,.catalog #clear-filters,
+  .catalog .filter-chips button,.catalog .product-card .compare-pick,.catalog .product-card .compare-pick::before,
+  .catalog .product-card .product-image button.install-toggle,.catalog #more-products,
+  .catalog .filter-recovery,.catalog .guide summary,.catalog .guide summary::after,
+  #search-form input,.catalog #mobile-filters {transition:none}
+  .catalog .filter-chips button:active,
+  .catalog .product-card .product-image button.install-toggle:hover,
+  .catalog .product-card .product-image button.install-toggle:active,
+  .catalog #more-products:hover,.catalog #more-products:active {transform:none}
+}

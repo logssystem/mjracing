@@ -1,0 +1,320 @@
+/* =====================================================================
+   premium-ensaios.css — refinamento visual da página ENSAIOS
+   Carregar DEPOIS de ensaio.css. Todos os seletores são escopados em
+   body.shoot-page (ensaio.css também é usado em index.html).
+   Somente aparência: não altera layout, dimensões calculadas por JS
+   nem o interior do model-viewer.
+   ===================================================================== */
+
+/* ---------- Tokens ---------- */
+body.shoot-page{
+  --mj-red:#f13b39;
+  --mj-coral:#ff8c73;
+  --mj-amber:#ffb26b;
+  --mj-ease:cubic-bezier(.22,1,.36,1);
+  --mj-fast:.18s;
+  --mj-base:.32s;
+
+  --mj-bg:#0f1111;
+  --mj-surface:#161919;
+  --mj-surface-2:#1c2020;
+  --mj-line:rgba(255,255,255,.09);
+  --mj-line-strong:rgba(255,255,255,.16);
+  --mj-text:#ece7e1;
+  --mj-muted:#a9a39c;
+  --mj-faint:#7d7872;
+  --mj-ring:0 0 0 3px rgba(255,140,115,.32);
+
+  --mj-shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --mj-shadow-md:0 8px 24px -10px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3);
+  --mj-shadow-lg:0 30px 60px -28px rgba(0,0,0,.85),0 12px 24px -12px rgba(0,0,0,.55);
+
+  color-scheme:dark;
+  background:
+    radial-gradient(1200px 520px at 85% -10%,rgba(241,59,57,.07),transparent 60%),
+    var(--mj-bg);
+  color:var(--mj-text);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body.shoot-page ::selection{background:rgba(255,140,115,.35);color:#fff}
+
+/* ---------- Cabeçalho ---------- */
+body.shoot-page > header{
+  position:relative;
+  background:rgba(15,17,17,.86);
+  border-bottom:1px solid var(--mj-line);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  backdrop-filter:saturate(140%) blur(10px);
+}
+/* hairline com brilho coral sutil */
+body.shoot-page > header::after{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,140,115,.45) 50%,transparent);
+  opacity:.55;
+}
+body.shoot-page > header > a:first-child{border-radius:4px;transition:opacity var(--mj-fast) var(--mj-ease)}
+body.shoot-page > header > a:first-child:hover{opacity:.85}
+body.shoot-page > header > a:last-child{
+  display:inline-flex;align-items:center;gap:.5em;min-height:40px;
+  padding:.45rem .95rem;border:1px solid var(--mj-line-strong);border-radius:999px;
+  color:var(--mj-text);font-weight:500;font-size:.92rem;letter-spacing:.01em;text-decoration:none;
+  transition:color var(--mj-fast) var(--mj-ease),border-color var(--mj-fast) var(--mj-ease),background-color var(--mj-fast) var(--mj-ease);
+}
+body.shoot-page > header > a:last-child::before{
+  content:'\2190';display:inline-block;color:var(--mj-coral);
+  transition:transform var(--mj-base) var(--mj-ease);
+}
+body.shoot-page > header > a:last-child:hover{
+  color:#fff;border-color:rgba(255,140,115,.55);background:rgba(255,140,115,.08);
+}
+body.shoot-page > header > a:last-child:hover::before{transform:translateX(-3px)}
+
+/* ---------- Tipografia ---------- */
+body.shoot-page h1{color:#fff;letter-spacing:-.045em}
+body.shoot-page h1::after{
+  content:'';display:block;width:56px;height:2px;margin-top:.32em;border-radius:2px;
+  background:linear-gradient(90deg,var(--mj-red),var(--mj-coral));
+}
+body.shoot-page h2{color:#fff}
+body.shoot-page .help,
+body.shoot-page #shoot-meta{color:var(--mj-muted)}
+body.shoot-page #shoot-source{color:var(--mj-faint);font-size:.94rem}
+body.shoot-page main a{color:var(--mj-coral);text-decoration-color:rgba(255,140,115,.4);transition:color var(--mj-fast) var(--mj-ease),text-decoration-color var(--mj-fast) var(--mj-ease)}
+body.shoot-page main a:hover{color:#ffb3a1;text-decoration-color:currentColor}
+
+/* ---------- Foco acessível (global da página) ---------- */
+body.shoot-page :focus-visible{outline:2px solid var(--mj-coral);outline-offset:3px}
+
+/* ---------- Botões (base) ---------- */
+body.shoot-page button{
+  border-color:var(--mj-line-strong);
+  background:rgba(255,255,255,.02);
+  color:var(--mj-text);
+  font-weight:500;font-size:.95rem;
+  transition:background-color var(--mj-fast) var(--mj-ease),border-color var(--mj-fast) var(--mj-ease),color var(--mj-fast) var(--mj-ease),box-shadow var(--mj-fast) var(--mj-ease),transform var(--mj-fast) var(--mj-ease);
+}
+body.shoot-page button:hover:not(:disabled){
+  background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:#fff;
+}
+body.shoot-page button:active:not(:disabled){transform:translateY(1px)}
+body.shoot-page button:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- Abas de ensaio e miniaturas (estado selecionado) ---------- */
+body.shoot-page .shoot-list button[aria-pressed]{position:relative}
+body.shoot-page .shoot-list button[aria-pressed=true],
+body.shoot-page button[aria-pressed=true]{
+  background:linear-gradient(180deg,rgba(255,140,115,.2),rgba(241,59,57,.14));
+  border-color:rgba(255,140,115,.75);
+  color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,140,115,.25),0 6px 18px -10px rgba(241,59,57,.7);
+}
+body.shoot-page .shoot-list button[aria-pressed=true]::before{
+  content:'';display:inline-block;width:6px;height:6px;margin-right:.5em;border-radius:50%;
+  vertical-align:.12em;background:var(--mj-coral);box-shadow:0 0 8px rgba(255,140,115,.8);
+}
+body.shoot-page .shoot-list button[aria-pressed=true]:hover{border-color:var(--mj-coral)}
+body.shoot-page #shoot-list{padding-bottom:4px}
+
+/* ---------- Visor ---------- */
+body.shoot-page .shoot-main figure{
+  padding:10px;border-radius:14px;
+  background:linear-gradient(180deg,var(--mj-surface-2),var(--mj-surface));
+  border:1px solid var(--mj-line);
+  box-shadow:var(--mj-shadow-lg),inset 0 1px 0 rgba(255,255,255,.04);
+}
+body.shoot-page .shoot-screen{
+  background:#0a0b0b;border-radius:9px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 20px 50px -30px rgba(0,0,0,.9);
+}
+body.shoot-page .shoot-screen img,
+body.shoot-page .shoot-screen video{transition:opacity var(--mj-base) var(--mj-ease)}
+
+/* Divisor da comparação: linha + alça central (só decoração, sem eventos) */
+body.shoot-page .shoot-screen.compare::after{
+  border-left:2px solid rgba(255,255,255,.95);
+  box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 14px rgba(0,0,0,.55);
+}
+body.shoot-page .shoot-screen.compare::before{
+  content:'\2039\00a0\203A';
+  position:absolute;z-index:2;top:50%;left:var(--split,50%);
+  width:40px;height:40px;transform:translate(-50%,-50%);
+  display:grid;place-items:center;border-radius:50%;pointer-events:none;
+  background:rgba(15,17,17,.78);color:#fff;font-size:1.05rem;line-height:1;
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 4px rgba(255,140,115,.18);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+body.shoot-page .shoot-screen.drag:active{cursor:grabbing}
+
+/* Barra de controles */
+body.shoot-page .shoot-bar{
+  margin-top:10px;padding:6px 4px 2px;
+}
+body.shoot-page .shoot-bar button{min-height:40px;padding:6px 14px;font-size:.9rem}
+body.shoot-page .shoot-bar label{display:inline-grid;gap:4px;color:var(--mj-muted);font-size:.85rem}
+body.shoot-page .shoot-bar select{min-height:40px;width:auto;min-width:160px}
+
+/* Slider (divisor / giro) */
+body.shoot-page input[type=range]{
+  -webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;
+  accent-color:var(--mj-coral);
+}
+body.shoot-page input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:4px;
+  background:linear-gradient(90deg,rgba(255,140,115,.55),rgba(255,255,255,.18));
+}
+body.shoot-page input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
+body.shoot-page input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--mj-coral)}
+body.shoot-page input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;
+  background:#fff;border:3px solid var(--mj-coral);box-shadow:0 2px 8px rgba(0,0,0,.5);
+  transition:transform var(--mj-fast) var(--mj-ease),box-shadow var(--mj-fast) var(--mj-ease);
+}
+body.shoot-page input[type=range]::-moz-range-thumb{
+  width:12px;height:12px;border-radius:50%;
+  background:#fff;border:3px solid var(--mj-coral);box-shadow:0 2px 8px rgba(0,0,0,.5);
+  transition:transform var(--mj-fast) var(--mj-ease),box-shadow var(--mj-fast) var(--mj-ease);
+}
+body.shoot-page input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
+body.shoot-page input[type=range]:hover::-moz-range-thumb{transform:scale(1.12)}
+body.shoot-page input[type=range]:focus-visible{outline:none}
+body.shoot-page input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--mj-ring),0 2px 8px rgba(0,0,0,.5)}
+body.shoot-page input[type=range]:focus-visible::-moz-range-thumb{box-shadow:var(--mj-ring),0 2px 8px rgba(0,0,0,.5)}
+
+body.shoot-page .shoot-main figcaption{
+  color:var(--mj-muted);margin-top:6px;padding:4px 4px 2px;font-size:.92rem;
+}
+
+/* Coluna lateral: exportação */
+body.shoot-page #export-shoot{
+  border-color:rgba(255,140,115,.45);color:var(--mj-coral);
+}
+body.shoot-page #export-shoot:hover:not(:disabled){background:rgba(255,140,115,.1);border-color:var(--mj-coral);color:#fff}
+body.shoot-page #export-note,
+body.shoot-page #form-note{color:var(--mj-amber);font-size:.94rem}
+body.shoot-page #export-note:empty,
+body.shoot-page #form-note:empty{margin:0}
+
+/* ---------- Formulário de envio ---------- */
+body.shoot-page details{border-top-color:var(--mj-line)}
+body.shoot-page #shoot-editor{
+  margin-top:clamp(28px,4vw,48px);padding:0;
+  border:1px solid var(--mj-line);border-radius:14px;
+  background:linear-gradient(180deg,var(--mj-surface-2),var(--mj-surface));
+  box-shadow:var(--mj-shadow-md);
+}
+body.shoot-page #shoot-editor > summary{
+  padding:18px 22px;border-radius:14px;color:#fff;font-size:1.05rem;
+  list-style-position:inside;
+  transition:background-color var(--mj-fast) var(--mj-ease),color var(--mj-fast) var(--mj-ease);
+}
+body.shoot-page #shoot-editor > summary::marker{color:var(--mj-coral)}
+body.shoot-page #shoot-editor > summary:hover{background:rgba(255,255,255,.03)}
+body.shoot-page #shoot-editor[open] > summary{
+  border-bottom:1px solid var(--mj-line);border-radius:14px 14px 0 0;
+}
+body.shoot-page #shoot-form{padding:18px 22px 24px}
+
+body.shoot-page .shoot-fields label,
+body.shoot-page .shoot-uploads > label{
+  color:var(--mj-muted);font-size:.86rem;font-weight:500;letter-spacing:.02em;
+}
+
+body.shoot-page select,
+body.shoot-page input[type=number]{
+  background-color:#0d0f0f;color:var(--mj-text);
+  border:1px solid var(--mj-line-strong);border-radius:8px;padding:9px 12px;
+  font-size:1rem;letter-spacing:0;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.4);
+  transition:border-color var(--mj-fast) var(--mj-ease),box-shadow var(--mj-fast) var(--mj-ease),background-color var(--mj-fast) var(--mj-ease);
+}
+body.shoot-page select:hover:not(:disabled),
+body.shoot-page input[type=number]:hover:not(:disabled){border-color:rgba(255,255,255,.3)}
+body.shoot-page select:focus-visible,
+body.shoot-page input[type=number]:focus-visible,
+body.shoot-page select:focus,
+body.shoot-page input[type=number]:focus{
+  outline:none;border-color:var(--mj-coral);
+  box-shadow:var(--mj-ring),inset 0 1px 2px rgba(0,0,0,.4);
+}
+body.shoot-page input::placeholder{color:var(--mj-faint)}
+body.shoot-page select option{background:#141717;color:var(--mj-text)}
+body.shoot-page select:disabled,
+body.shoot-page input:disabled{opacity:.5;cursor:not-allowed}
+
+/* Outras peças (checkboxes) */
+body.shoot-page #extra-field{
+  margin-top:16px;padding:4px 14px;border:1px solid var(--mj-line);border-radius:10px;background:rgba(0,0,0,.18);
+}
+body.shoot-page #extra-field > summary{color:var(--mj-text);font-size:.95rem}
+body.shoot-page #extra-field > summary::marker{color:var(--mj-coral)}
+body.shoot-page #extra-parts{padding:2px 0 10px}
+body.shoot-page #extra-parts label{color:var(--mj-text);font-size:.94rem;padding:3px 0;cursor:pointer}
+body.shoot-page input[type=checkbox]{accent-color:var(--mj-coral);width:17px;height:17px;cursor:pointer}
+
+/* Área de arquivos */
+body.shoot-page #capture-hint{
+  margin-top:18px;padding:10px 14px;border:1px solid rgba(255,140,115,.28);
+  background:rgba(255,140,115,.05);border-radius:8px;color:var(--mj-text);
+}
+body.shoot-page #capture-hint:empty{display:none}
+body.shoot-page .shoot-uploads > label{
+  padding:14px 16px;border:1px dashed rgba(255,255,255,.2);border-radius:10px;
+  background:rgba(255,255,255,.015);
+  transition:border-color var(--mj-fast) var(--mj-ease),background-color var(--mj-fast) var(--mj-ease);
+}
+body.shoot-page .shoot-uploads > label:hover,
+body.shoot-page .shoot-uploads > label:focus-within{
+  border-color:rgba(255,140,115,.6);background:rgba(255,140,115,.04);
+}
+body.shoot-page input[type=file]{
+  color:var(--mj-muted);font-size:.92rem;cursor:pointer;
+}
+body.shoot-page input[type=file]::file-selector-button{
+  margin-right:12px;padding:8px 14px;min-height:38px;cursor:pointer;
+  border:1px solid var(--mj-line-strong);border-radius:999px;
+  background:var(--mj-surface-2);color:var(--mj-text);font:inherit;font-weight:500;
+  transition:background-color var(--mj-fast) var(--mj-ease),border-color var(--mj-fast) var(--mj-ease);
+}
+body.shoot-page input[type=file]:hover::file-selector-button{border-color:var(--mj-coral);background:rgba(255,140,115,.1)}
+body.shoot-page input[type=file]:focus-visible{outline:2px solid var(--mj-coral);outline-offset:4px;border-radius:6px}
+
+/* Botão principal */
+body.shoot-page .submit-shoot{
+  padding:10px 22px;min-height:46px;
+  background:linear-gradient(180deg,#f4524f,var(--mj-red));
+  border:1px solid rgba(255,140,115,.6);color:#fff;font-weight:500;letter-spacing:.01em;
+  box-shadow:0 10px 24px -12px rgba(241,59,57,.85),inset 0 1px 0 rgba(255,255,255,.22);
+}
+body.shoot-page .submit-shoot:hover:not(:disabled){
+  background:linear-gradient(180deg,#ff6461,#f4423f);border-color:var(--mj-coral);color:#fff;
+  box-shadow:0 14px 30px -12px rgba(241,59,57,.95),inset 0 1px 0 rgba(255,255,255,.28);
+}
+body.shoot-page .submit-shoot:focus-visible{outline:none;box-shadow:var(--mj-ring),0 10px 24px -12px rgba(241,59,57,.85)}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:790px){
+  body.shoot-page .shoot-main figure{padding:7px;border-radius:12px}
+}
+@media (max-width:550px){
+  body.shoot-page > header > a:last-child{padding:.4rem .8rem;font-size:.88rem}
+  body.shoot-page #shoot-editor > summary{padding:16px}
+  body.shoot-page #shoot-form{padding:14px 16px 20px}
+  body.shoot-page .shoot-bar select{min-width:0;width:100%}
+  body.shoot-page .submit-shoot{width:100%}
+}
+
+/* ---------- Movimento reduzido ---------- */
+/* !important aqui é intencional: várias regras acima têm especificidade
+   maior que "body.shoot-page *", e o objetivo é desligar todo movimento. */
+@media (prefers-reduced-motion:reduce){
+  body.shoot-page *,
+  body.shoot-page *::before,
+  body.shoot-page *::after{transition:none!important;animation:none!important}
+  body.shoot-page input[type=range]::-webkit-slider-thumb{transition:none!important}
+  body.shoot-page input[type=range]::-moz-range-thumb{transition:none!important}
+  body.shoot-page input[type=file]::file-selector-button{transition:none!important}
+  body.shoot-page button:active:not(:disabled){transform:none}
+  body.shoot-page > header > a:last-child:hover::before{transform:none}
+}
